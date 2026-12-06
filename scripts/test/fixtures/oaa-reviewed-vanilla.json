@@ -799,6 +799,10 @@
     "file": "abilities/dark_seer_vacuum.txt",
     "vanilla": "70 130 190 250"
   },
+  "dark_seer_wall_of_replica|AbilityCooldown": {
+    "file": "abilities/dark_seer_wall_of_replica.txt",
+    "vanilla": "80 80 80"
+  },
   "dark_seer_wall_of_replica|AbilityValues/replica_damage_incoming": {
     "file": "abilities/dark_seer_wall_of_replica.txt",
     "vanilla": "100"
@@ -1815,6 +1819,26 @@
     "file": "items/item_armlet.txt",
     "vanilla": null
   },
+  "item_berserkers_sabatons|AbilityValues/bonus_attack_speed": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "30"
+  },
+  "item_berserkers_sabatons|AbilityValues/bonus_damage": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "40"
+  },
+  "item_berserkers_sabatons|AbilityValues/unholy_bonus_armor": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "5"
+  },
+  "item_berserkers_sabatons|AbilityValues/unholy_bonus_damage": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "40"
+  },
+  "item_berserkers_sabatons|ItemCost": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "5950"
+  },
   "item_bfury|AbilityValues/bonus_damage": {
     "file": "items/item_bfury.txt",
     "vanilla": "50"
@@ -2243,10 +2267,6 @@
     "file": "items/item_pipe.txt",
     "vanilla": "3725"
   },
-  "item_pipe|SpellDispellableType": {
-    "file": "items/item_pipe.txt",
-    "vanilla": "SPELL_DISPELLABLE_YES"
-  },
   "item_platemail|SecretShop": {
     "file": "items/basic/item_platemail.txt",
     "vanilla": "1"
@@ -2286,6 +2306,10 @@
   "item_recipe_arcane_blink|ItemRequirements": {
     "file": "items/blinks/item_arcane_blink.txt",
     "vanilla": "{\"01\":\"item_blink*;item_mystic_staff\"}"
+  },
+  "item_recipe_berserkers_sabatons|ItemCost": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "2000"
   },
   "item_recipe_berserkers_sabatons|ItemRequirements": {
     "file": "items/item_berserkers_sabatons.txt",
