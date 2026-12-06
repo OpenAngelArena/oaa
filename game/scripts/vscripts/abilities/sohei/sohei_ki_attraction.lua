@@ -143,21 +143,25 @@ function sohei_ki_attraction:OnSpellStart()
     target:InterruptMotionControllers(false)
   end
 
-  -- Sounds and modifiers
-  if not isTargetAnEnemy then
-    -- Sound for allies
-    target:EmitSound("Sohei.Dash")
-    -- Buff Amp
-    local real_buff_duration = GetValueChangedByBuffAmplification(modifier_duration, target, caster)
-    -- Apply the buff
-    target:AddNewModifier(caster, self, "modifier_sohei_ki_attraction_buff", {duration = real_buff_duration})
-  else
+  -- Sounds, modifiers and distance
+  if isTargetAnEnemy then
     -- Sound for enemies
     target:EmitSound("Sohei.Momentum")
     -- Status Resistance and Debuff Amp
     local real_debuff_duration = target:GetValueChangedByStatusResistance(modifier_duration, caster, self)
     -- Apply the debuff
     target:AddNewModifier(caster, self, "modifier_sohei_ki_attraction_debuff", {duration = real_debuff_duration})
+    -- Knockback Resistance
+    distance = target:GetValueChangedByKnockbackResistance(distance)
+  else
+    -- Sound for allies
+    target:EmitSound("Sohei.Dash")
+    -- Buff Amp
+    local real_buff_duration = GetValueChangedByBuffAmplification(modifier_duration, target, caster)
+    -- Apply the buff
+    target:AddNewModifier(caster, self, "modifier_sohei_ki_attraction_buff", {duration = real_buff_duration})
+    -- Forced Movement Reduction
+    distance = target:GetValueChangedByKnockbackAmplification(distance)
   end
 
   -- Apply motion controller
@@ -199,26 +203,29 @@ function sohei_ki_attraction:OnSpellStart()
 end
 
 ---------------------------------------------------------------------------------------------------
-
+-- Ki Attraction motion controller (works like Earth Spirit Geomagnetic Grip but pulled targets can go further behind the cast point)
 modifier_sohei_ki_attraction_movement = class(ModifierBaseClass)
 
-function modifier_sohei_ki_attraction_movement:IsDebuff()
-  local parent = self:GetParent()
+function modifier_sohei_ki_attraction_movement:IsDebuff() -- true for enemies, false for allies
   local caster = self:GetCaster()
-
-  if parent:GetTeamNumber() == caster:GetTeamNumber() then
+  if caster and not caster:IsNull() then
+    return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
+  else
     return false
   end
-
-  return true
 end
 
 function modifier_sohei_ki_attraction_movement:IsHidden()
   return true
 end
 
-function modifier_sohei_ki_attraction_movement:IsPurgable()
-  return true
+function modifier_sohei_ki_attraction_movement:IsPurgable() -- true for enemies, false for allies
+  local caster = self:GetCaster()
+  if caster and not caster:IsNull() then
+    return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
+  else
+    return false
+  end
 end
 
 function modifier_sohei_ki_attraction_movement:DeclareFunctions()
@@ -292,12 +299,10 @@ if IsServer() then
     local caster = self:GetCaster()
     local casterTeam = caster:GetTeamNumber()
 
-    -- Check if an ally and if affected by nullifier
-    local isParentNullified = parentTeam == casterTeam and parent:HasModifier("modifier_item_nullifier_mute")
     -- Check if enemy and if spell-immune or under dispel orb effect
     local isParentDispelled = parentTeam ~= casterTeam and (parent:HasModifier("modifier_item_dispel_orb_active") or parent:IsMagicImmune())
 
-    if isParentNullified or isParentDispelled then
+    if isParentDispelled then
       self:Destroy()
       return
     end

@@ -156,6 +156,8 @@ function ModifyAbilitiesFilter:ModifierFilter(keys)
           modifier_item_bloodstone_drained = true, -- not intended
           modifier_item_bubble_orb_effect_cd = true, -- not intended
           modifier_item_buckler_effect = true, -- aura
+          modifier_item_caduceus_enemy_cooldown = true, -- not intended
+          modifier_item_caduceus_ally_cooldown = true, -- not intended
           modifier_item_crimson_guard_nostack = true, -- like Largo Encore
           modifier_item_forcestaff_active = true, -- like Largo Encore
           modifier_item_harpoon_internal_cd = true, -- not intended

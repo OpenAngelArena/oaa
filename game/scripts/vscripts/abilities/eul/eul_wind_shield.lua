@@ -88,6 +88,25 @@ function eul_wind_shield_oaa:GetIntrinsicModifierName()
 	return "modifier_eul_wind_shield_passive"
 end
 
+function eul_wind_shield_oaa:CastFilterResult()
+  local caster = self:GetCaster()
+
+  -- currently being nullified / demonically purged
+  if caster:HasModifier("modifier_item_nullifier_mute") or caster:HasModifier("modifier_shadow_demon_purge_slow") then
+    return UF_FAIL_CUSTOM
+  end
+
+  return UF_SUCCESS
+end
+
+function eul_wind_shield_oaa:GetCustomCastError()
+  local caster = self:GetCaster()
+
+  if caster:HasModifier("modifier_item_nullifier_mute") or caster:HasModifier("modifier_shadow_demon_purge_slow") then
+    return "#oaa_hud_error_cast_while_nullified"
+  end
+end
+
 function eul_wind_shield_oaa:OnSpellStart()
   local caster = self:GetCaster()
 

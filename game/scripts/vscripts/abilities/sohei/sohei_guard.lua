@@ -132,6 +132,8 @@ if IsServer() then
 		vVelocity.z = 0.0
 
 		local distance = radius - vVelocity:Length2D() + caster:GetPaddedCollisionRadius()
+		-- Knockback Resistance
+		distance = target:GetValueChangedByKnockbackResistance(distance)
 		local duration = distance / self:GetSpecialValueFor( "knockback_speed" )
 
 		target:AddNewModifier( caster, self, "modifier_sohei_guard_knockback", {

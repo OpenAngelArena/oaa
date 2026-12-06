@@ -68,17 +68,17 @@ function item_shield_staff:GetCooldown(level)
     local target = self:GetCursorTarget()
     for _, modifier in pairs(forbidden_modifiers) do
       if target:HasModifier(modifier) then
-        return 0.1
+        return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
     end
 
     if target:HasModifier("modifier_disruptor_kinetic_field") and not target:IsDebuffImmune() then
-      return 0.1
+      return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
     end
 
     -- If target is leashed, reduce cd
     if target:IsLeashedOAA() then
-      return 0.1
+      return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
     end
   end
 
@@ -98,12 +98,12 @@ function item_shield_staff:GetManaCost(level)
       end
 
       if target:HasModifier("modifier_disruptor_kinetic_field") and not target:IsDebuffImmune() then
-        return 0
+        return 0 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
 
       -- If target is leashed, refund mana cost
       if target:IsLeashedOAA() then
-        return 0
+        return 0 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
     end
   end
@@ -200,10 +200,12 @@ function item_shield_staff:OnSpellStart()
     target:InterruptMotionControllers(false)
   end
 
-  -- Distance for enemies is reduced with Knockback resistance
+  -- Distance modifications
   if isTargetAnEnemy then
+    -- Knockback Resistance
     distance = target:GetValueChangedByKnockbackResistance(distance)
   else
+    -- Forced Movement Reduction
     distance = target:GetValueChangedByKnockbackAmplification(distance)
   end
 
@@ -222,14 +224,14 @@ item_shield_staff_4 = item_shield_staff
 item_shield_staff_5 = item_shield_staff
 
 ---------------------------------------------------------------------------------------------------
-
+-- Infused Staff motion controller (works like Force Staff)
 modifier_shield_staff_active_buff = class(ModifierBaseClass)
 
 function modifier_shield_staff_active_buff:IsHidden()
   return true
 end
 
-function modifier_shield_staff_active_buff:IsDebuff()
+function modifier_shield_staff_active_buff:IsDebuff() -- true for enemies, false for allies
   local caster = self:GetCaster()
   if caster and not caster:IsNull() then
     return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
@@ -238,7 +240,7 @@ function modifier_shield_staff_active_buff:IsDebuff()
   end
 end
 
-function modifier_shield_staff_active_buff:IsPurgable()
+function modifier_shield_staff_active_buff:IsPurgable() -- true for enemies, false for allies
   local caster = self:GetCaster()
   if caster and not caster:IsNull() then
     return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()

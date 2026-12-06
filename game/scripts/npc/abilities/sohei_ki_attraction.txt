@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // Sohei: Ki Attraction - shard ability
+  // Sohei: Ki Attraction - shard ability 7.42a
   //=================================================================================================================
   "sohei_ki_attraction"
   {
@@ -15,7 +15,7 @@
     "AbilityUnitTargetType"                               "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
     "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
     "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
-    "SpellDispellableType"                                "SPELL_DISPELLABLE_YES"
+    "SpellDispellableType"                                "SPELL_DISPELLABLE_YES" // only the forced pull on ally is not dispellable, everything else is
 
     "MaxLevel"                                            "1"
 
@@ -46,7 +46,7 @@
       "enemy_damage_reduction"                            "-15"
       "duration"                                          "4"
       "pull_length"                                       "400" // lower than Flurry of Blows radius or same as Polarizing/Repulsive Palm
-      "pull_speed"                                        "1200"
+      "pull_speed"                                        "900"
       "heal_ratio"
       {
         "value"                                           "50"

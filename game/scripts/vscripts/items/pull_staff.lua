@@ -72,17 +72,17 @@ function item_pull_staff:GetCooldown(level)
     local target = self:GetCursorTarget()
     for _, modifier in pairs(forbidden_modifiers) do
       if target:HasModifier(modifier) then
-        return 0.1
+        return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
     end
 
     if target:HasModifier("modifier_disruptor_kinetic_field") and not target:IsDebuffImmune() then
-      return 0.1
+      return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
     end
 
     -- If target is leashed, reduce cd
     if target:IsLeashedOAA() then
-      return 0.1
+      return 0.1 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
     end
   end
 
@@ -102,12 +102,12 @@ function item_pull_staff:GetManaCost(level)
       end
 
       if target:HasModifier("modifier_disruptor_kinetic_field") and not target:IsDebuffImmune() then
-        return 0
+        return 0 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
 
       -- If target is leashed, refund mana cost
       if target:IsLeashedOAA() then
-        return 0
+        return 0 -- Cast filter prevents reaching this spot, keeping just in case cast filter breaks
       end
     end
   end
@@ -198,6 +198,15 @@ function item_pull_staff:OnSpellStart()
     target:InterruptMotionControllers(false)
   end
 
+  -- Distance modifications
+  if isTargetAnEnemy then
+    -- Knockback Resistance
+    distance = target:GetValueChangedByKnockbackResistance(distance)
+  else
+    -- Forced Movement Reduction
+    distance = target:GetValueChangedByKnockbackAmplification(distance)
+  end
+
   -- Actual effect
   target:AddNewModifier(caster, self, "modifier_pull_staff_active_buff", {
     distance = distance,
@@ -213,13 +222,14 @@ item_pull_staff_4 = item_pull_staff
 item_pull_staff_5 = item_pull_staff
 
 ---------------------------------------------------------------------------------------------------
+-- Pull Staff motion controller (works like Earth Spirit Geomagnetic Grip)
 modifier_pull_staff_active_buff = class(ModifierBaseClass)
 
 function modifier_pull_staff_active_buff:IsHidden()
   return true
 end
 
-function modifier_pull_staff_active_buff:IsDebuff()
+function modifier_pull_staff_active_buff:IsDebuff() -- true for enemies, false for allies
   local caster = self:GetCaster()
   if caster and not caster:IsNull() then
     return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
@@ -228,8 +238,13 @@ function modifier_pull_staff_active_buff:IsDebuff()
   end
 end
 
-function modifier_pull_staff_active_buff:IsPurgable()
-  return true
+function modifier_pull_staff_active_buff:IsPurgable() -- true for enemies, false for allies
+  local caster = self:GetCaster()
+  if caster and not caster:IsNull() then
+    return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
+  else
+    return false
+  end
 end
 
 function modifier_pull_staff_active_buff:GetPriority()
