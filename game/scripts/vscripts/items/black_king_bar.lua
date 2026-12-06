@@ -13,8 +13,7 @@ function item_black_king_bar_1:OnSpellStart()
   caster:Purge( false, true, false, false, false )
 
   -- Remove debuffs that are removed only with BKB/Spell Immunity/Debuff Immunity
-  caster:RemoveModifierByName("modifier_slark_pounce_leash")
-  caster:RemoveModifierByName("modifier_invoker_deafening_blast_disarm")
+  --caster:RemoveModifierByName("modifier_slark_pounce_leash")
 
   -- Intentionally NOT affected by Buff Amp
 

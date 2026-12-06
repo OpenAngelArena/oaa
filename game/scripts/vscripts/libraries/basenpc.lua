@@ -18,7 +18,7 @@ if IsServer() then
 
   -- caster is needed for debuff amplification (bosses and creeps dont have that for now)
   -- ability is needed to check if it's an item (because Nether Core does not affect items)
-  -- if it's a passive without a cooldown (because Nether Core does not affect those)
+  -- or if it's a passive without a cooldown (because Nether Core does not affect those)
   function CDOTA_BaseNPC:GetValueChangedByStatusResistance(value, caster, ability)
     if self and value then
       local status_resist = self:GetStatusResistance()
@@ -235,11 +235,11 @@ if IsServer() then
       "modifier_item_nullifier_mute",                  -- Nullifier debuff
       "modifier_item_skadi_slow",
       "modifier_silver_edge_debuff",                   -- Silver Edge debuff
-      --"modifier_item_angels_demise_break",             -- Khanda Break
       -- custom:
       "modifier_item_shade_staff_trees_debuff",        -- Shade Staff debuff
       "modifier_item_rune_breaker_oaa_debuff",         -- Rune Breaker debuff
       "modifier_item_trumps_fists_frostbite",          -- Blade of Judecca passive debuff
+      "modifier_item_silver_staff_debuff",             -- Silver Staff debuff
     }
 
     local undispellable_ability_debuffs = {
@@ -247,6 +247,7 @@ if IsServer() then
       "modifier_axe_berserkers_call",                               -- taunt
       "modifier_bloodseeker_rupture",
       "modifier_dazzle_innate_weave_armor_counter",                 -- same modifier used as a buff and debuff
+      "modifier_dazzle_poison_touch",                               -- Poison Touch becomes undispellable with the talent
       "modifier_doom_bringer_doom",
       "modifier_doom_bringer_doom_aura_enemy",
       "modifier_doom_bringer_doom_break",
@@ -260,7 +261,7 @@ if IsServer() then
       "modifier_huskar_burning_spear_debuff",                       -- Burning Spear stacks
       "modifier_huskar_life_break_taunt",                           -- Huskar Life Break scepter taunt
       "modifier_ice_blast",
-      "modifier_invoker_deafening_blast_disarm",
+      --"modifier_invoker_deafening_blast_disarm",                  -- 7.42
       "modifier_maledict",
       --"modifier_monkey_king_quadruple_tap_counter",               -- vanilla Jingu Mastery stacks on enemies
       "modifier_obsidian_destroyer_astral_imprisonment_prison",
@@ -347,7 +348,7 @@ if IsServer() then
       "modifier_item_hood_of_defiance_barrier",
       "modifier_item_invisibility_edge_windwalk",
       "modifier_item_lotus_orb_active",
-      "modifier_item_pipe_barrier",
+      --"modifier_item_pipe_barrier",                -- 7.42
       "modifier_item_satanic_unholy",
       "modifier_item_shadow_amulet_fade",
       "modifier_item_silver_edge_windwalk",
@@ -368,11 +369,13 @@ if IsServer() then
       "modifier_item_spiked_mail_active_return",     -- Spiked Mail active buff
       "modifier_item_stoneskin_stone_armor",         -- Stoneskin Armor buff
       "modifier_item_vampire_active",                -- Vampire Fang active buff
-      --"modifier_pull_staff_active_buff",           -- Pull Staff motion controller, dispellable
-      --"modifier_shield_staff_active_buff",         -- Force Shield Staff motion controller; no need to remove it
+      "modifier_pull_staff_active_buff",             -- Pull Staff motion controller
+      "modifier_shield_staff_active_buff",           -- Infused Staff motion controller
+      "modifier_shield_staff_barrier_buff",          -- Infused Staff barrier
     }
 
     local undispellable_ability_buffs = {
+      "modifier_alchemist_berserk_potion",
       "modifier_axe_berserkers_call_armor",
       "modifier_bounty_hunter_wind_walk",
       "modifier_broodmother_insatiable_hunger",
@@ -390,6 +393,7 @@ if IsServer() then
       "modifier_juggernaut_blade_fury",
       "modifier_kunkka_ghost_ship_damage_absorb",
       "modifier_kunkka_ghost_ship_damage_delay",
+      "modifier_leshrac_decrepify_aura",                            -- Leshrac Nihilism aura source
       "modifier_life_stealer_rage",
       "modifier_luna_eclipse",
       --"modifier_luna_lucent_beam_damage_buff_counter",            -- Luna Moonstorm stacks
@@ -406,6 +410,7 @@ if IsServer() then
       "modifier_pangolier_shield_crash_buff",
       "modifier_phantom_assassin_blur_active",
       "modifier_phoenix_supernova_hiding",
+      --"modifier_primal_beast_onslaught_movement_adjustable",
       "modifier_rattletrap_battery_assault",
       "modifier_razor_static_link_buff",
       "modifier_shadow_demon_purge_slow",                           -- same modifier used as a buff and debuff
@@ -791,6 +796,7 @@ if CDOTA_BaseNPC then
       "modifier_chaos_knight_phantasmagoria",
       "modifier_morphling_replicate_illusion",
       "modifier_grimstroke_scepter_buff",
+      "modifier_item_riftshadow_prism_illusion",
     }
     for _, v in pairs(strong_illus) do
       if self:HasModifier(v) then
@@ -845,6 +851,18 @@ if CDOTA_BaseNPC then
       end
 
       return false
+    else
+      -- Cold Feet Leashes
+      local cold_feet_mod = self:FindModifierByName("modifier_cold_feet")
+      if cold_feet_mod then
+        local cold_feet_ab = cold_feet_mod:GetAbility()
+        if cold_feet_ab then
+          local leash_true = cold_feet_ab:GetSpecialValueFor("leash") == 1
+          if leash_true then
+            return true
+          end
+        end
+      end
     end
 
     for _, v in pairs(normal_leashes) do
@@ -859,29 +877,31 @@ if CDOTA_BaseNPC then
   function CDOTA_BaseNPC:InstantAttackCanProcCleave()
     -- If it's on this list and NOT commented out then it can proc Giant Form
     local list = {
+      -- Abaddon Mist Coil with aghs cant cleave
       "modifier_ember_spirit_sleight_of_fist_caster",
       "modifier_ember_spirit_sleight_of_fist_caster_invulnerability",
       "modifier_ember_spirit_sleight_of_fist_in_progress",
       "modifier_faceless_void_time_lock_oaa",                       -- Faceless Void Time Lock
-      --"modifier_dawnbreaker_fire_wreath_caster",                  -- Dawnbreaker Starbreaker
+      --"modifier_dawnbreaker_fire_wreath_caster",                  -- Dawnbreaker Starbreaker cant cleave
       "modifier_juggernaut_omnislash",
       "modifier_juggernaut_omnislash_invulnerability",
-      --"modifier_kez_echo_slash_echo_damage",                      -- Kez Echo Slash
+      --"modifier_kez_echo_slash_echo_damage",                      -- Kez Echo Slash cant cleave
       "modifier_kez_falcon_rush",                                   -- Kez Falcon Rush (Echo Slash will work too during this)
-      --"modifier_life_stealer_infest",                             -- Lifestealer scepter Infest
-      --"modifier_mars_gods_rebuke_crit",                           -- Mars Gods Rebuke
-      --"modifier_monkey_king_boundless_strike_crit",               -- Monkey King Boundless Strike
+      -- Kez Raptor Dance cant cleave
+      --"modifier_life_stealer_infest",                             -- Lifestealer scepter Infest cant cleave
+      --"modifier_mars_gods_rebuke_crit",                           -- Mars Gods Rebuke cant cleave
+      --"modifier_monkey_king_boundless_strike_crit",               -- Monkey King Boundless Strike cant cleave
       "modifier_wukongs_command_oaa_buff",                          -- Monkey King Wukongs Command (Boundless Strike will work during Wukongs Command)
       "modifier_pangolier_swashbuckle",
       "modifier_pangolier_swashbuckle_attack",
       "modifier_phantom_assassin_stiflingdagger_caster",            -- Phantom Assassin Stifling Dagger (this probably does not work)
       "modifier_riki_tricks_of_the_trade_phase",
-      --"modifier_sand_king_scorpion_strike",                       -- Sand King Stinger
-      --"modifier_sand_king_scorpion_strike_attack_bonus",          -- Sand King Stinger
+      --"modifier_sand_king_scorpion_strike",                       -- Sand King Stinger cant cleave
+      --"modifier_sand_king_scorpion_strike_attack_bonus",          -- Sand King Stinger cant cleave
       "modifier_sohei_flurry_self",
-      --"modifier_tidehunter_anchor_smash_caster",                  -- Tidehunter Anchor Smash
+      --"modifier_tidehunter_anchor_smash_caster",                  -- Tidehunter Anchor Smash cant cleave
       --"modifier_tiny_tree_channel",                               -- Tiny Tree Volley
-      --"modifier_void_spirit_astral_step_caster",                  -- Void Spirit Astral Step
+      --"modifier_void_spirit_astral_step_caster",                  -- Void Spirit Astral Step cant cleave
     }
 
     -- Check if cleave is suppressed
@@ -940,6 +960,7 @@ if C_DOTA_BaseNPC then
       "modifier_chaos_knight_phantasmagoria",
       "modifier_morphling_replicate_illusion",
       "modifier_grimstroke_scepter_buff",
+      "modifier_item_riftshadow_prism_illusion",
     }
     for _, v in pairs(strong_illus) do
       if self:HasModifier(v) then

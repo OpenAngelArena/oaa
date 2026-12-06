@@ -14,8 +14,7 @@ function item_enrage_crystal_1:OnSpellStart()
   caster:Purge(false, true, false, true, true)
 
   -- Remove debuffs that are removed only with BKB/Spell Immunity/Debuff Immunity
-  caster:RemoveModifierByName("modifier_slark_pounce_leash")
-  caster:RemoveModifierByName("modifier_invoker_deafening_blast_disarm")
+  --caster:RemoveModifierByName("modifier_slark_pounce_leash")
 
   -- Particle
   local particle = ParticleManager:CreateParticle("particles/items/enrage_crystal/enrage_crystal_explosion.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)

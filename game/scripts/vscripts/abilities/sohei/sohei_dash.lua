@@ -488,7 +488,9 @@ if IsServer() then
         if enemy and not enemy:IsNull() then
           if enemy:IsAlive() then
             -- Instant attack
+            local caster_debuff = caster:AddNewModifier(caster, ability, "modifier_suppress_cleave_oaa", {})
             caster:PerformAttack(enemy, true, true, true, false, bUseProjectile, false, true)
+            caster_debuff:Destroy()
           end
         end
       end

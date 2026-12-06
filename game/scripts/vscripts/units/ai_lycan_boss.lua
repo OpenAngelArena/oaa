@@ -212,7 +212,13 @@ function CastClawAttack( enemy )
     local cooldown = ability:GetCooldown(-1)
     local stun_duration = ability:GetSpecialValueFor("stun_duration")
 
-    thisEntity:CastAbilityOnTarget( enemy, ability, thisEntity:entindex() ) -- maybe wrong third argument, replace with ExecuteOrderFromTable?
+    ExecuteOrderFromTable({
+      UnitIndex = thisEntity:entindex(),
+      OrderType = DOTA_UNIT_ORDER_CAST_TARGET,
+      TargetIndex = enemy:entindex(),
+      AbilityIndex = ability:entindex(),
+      Queue = false,
+    })
 
     return math.max(cast_point + cooldown, stun_duration) + 0.1 -- old: 2, new: 1.92
   end
