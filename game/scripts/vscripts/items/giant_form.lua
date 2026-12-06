@@ -151,9 +151,9 @@ function modifier_item_giant_form_passive:GetModifierAttackRangeBonus()
     return 0
   end
 
-  -- Prevent stacking with Monkey King Bar -> Monkey King Bar has higher priority
-  if parent:HasModifier("modifier_item_monkey_king_bar") then
-    return 0
+  -- Prevent stacking with other items that provide attack range for melee heroes (Dragon Lance, Abyssal Blade, Harpoon)
+  if parent:HasModifier("modifier_item_dragon_lance") or parent:HasModifier("modifier_item_abyssal_blade") or parent:HasModifier("modifier_item_harpoon") then
+    return self.range - 25
   end
 
   return self.range or self:GetAbility():GetSpecialValueFor("bonus_attack_range_melee")
