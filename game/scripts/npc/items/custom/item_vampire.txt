@@ -69,14 +69,14 @@
       "bonus_status_resistance"                           "16 18"
       //"bonus_slow_resist"                                 "16 18"
       "bonus_night_vision"                                "400 600"
-      "lifesteal_percent"                                 "40 45"
+      "lifesteal_percent"                                 "31 33"
       "active_lifesteal_percent"                          "200"
       "damage_per_second_pct"                             "8" // only during the day
       "ticks_per_second"                                  "4"
       "night_bonus_damage"                                "50"
       "night_thirst_radius"
       {
-        "value"                                           "1200"
+        "value"                                           "1800"
         "affected_by_aoe_increase"                        "1"
       }
       "duration"                                          "6.0"

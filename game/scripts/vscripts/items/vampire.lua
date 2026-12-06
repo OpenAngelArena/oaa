@@ -188,6 +188,7 @@ if IsServer() then
     if not damaged_unit or damaged_unit:IsNull() then
       return
     end
+
     if not parent:HasModifier("modifier_item_vampire_active") then
       vampire.lifesteal(self, event, spell, parent, spell:GetSpecialValueFor('lifesteal_percent'))
     end
@@ -347,7 +348,7 @@ function modifier_item_vampire_active:GetModifierPreAttack_BonusDamage()
     if ability and not ability:IsNull() then
       return ability:GetSpecialValueFor("night_bonus_damage")
     else
-      return 100
+      return 50
     end
   end
 end
