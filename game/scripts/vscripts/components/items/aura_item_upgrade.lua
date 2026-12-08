@@ -11,7 +11,7 @@ GameEvents:OnItemCombined(function (keys)
   local auraItems = {
     "item_assault_",
     --"item_bloodstone_",
-    "item_crimson_guard_"
+    "item_crimson_guard_",
     "item_pipe_",
     "item_radiance_",
     "item_shivas_guard_",

@@ -4,6 +4,12 @@ ogre_magi_channelled_bloodlust = class(AbilityBaseClass)
 
 -----------------------------------------------------------------------------
 
+function ogre_magi_channelled_bloodlust:Precache(context)
+  PrecacheResource("particle", "particles/units/heroes/hero_ogre_magi/ogre_magi_bloodlust_cast.vpcf", context)
+  PrecacheResource("particle", "particles/units/heroes/hero_ogre_magi/ogre_magi_bloodlust_buff.vpcf", context)
+  PrecacheResource("particle", "particles/units/heroes/hero_pugna/pugna_life_drain.vpcf", context)
+end
+
 function ogre_magi_channelled_bloodlust:OnSpellStart()
   local hTarget = self:GetCursorTarget()
   if hTarget then

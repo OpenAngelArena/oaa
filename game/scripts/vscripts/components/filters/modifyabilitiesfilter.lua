@@ -106,6 +106,9 @@ function ModifyAbilitiesFilter:ModifierFilter(keys)
     end
   elseif modifier_name == "modifier_item_overwhelming_blink_debuff" and ability_name ~= "item_overwhelming_blink" then
     victim:AddNewModifier(caster, ability, "modifier_item_overwhelming_blink_debuff_oaa", {duration = modifier_duration})
+  elseif modifier_name == "modifier_item_meteor_hammer_burn" and victim:IsOAABoss() then
+    victim:AddNewModifier(caster, ability, "modifier_item_starforge_oaa_dot", {duration = modifier_duration})
+    return false
   end
 
   local real_caster = caster

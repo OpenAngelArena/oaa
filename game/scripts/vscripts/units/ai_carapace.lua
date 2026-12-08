@@ -2,7 +2,7 @@ local AI_STATE_IDLE = 0
 local AI_STATE_AGGRO = 1
 local AI_STATE_LEASH = 2
 
-local CARAPACE_BOSS_LEASH_SIZE = BOSS_LEASH_SIZE or 1200
+local CARAPACE_BOSS_LEASH_SIZE = 1800 --BOSS_LEASH_SIZE
 
 function Spawn( entityKeyValues )
 	if not thisEntity or not IsServer() then
@@ -56,7 +56,7 @@ function CarapaceBossThink()
         end
       end
     end
-    nearby_enemies = FindUnitsInRadius(thisEntity:GetTeamNumber(), thisEntity.spawn_position, nil, 3*CARAPACE_BOSS_LEASH_SIZE, DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_ALL, DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, FIND_CLOSEST, false)
+    nearby_enemies = FindUnitsInRadius(thisEntity:GetTeamNumber(), thisEntity.spawn_position, nil, 2.5*CARAPACE_BOSS_LEASH_SIZE, DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_ALL, DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, FIND_CLOSEST, false)
     if #nearby_enemies ~= 0 then
       for i = 1, #nearby_enemies do
         local enemy = nearby_enemies[i]
