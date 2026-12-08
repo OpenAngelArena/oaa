@@ -68,19 +68,24 @@ function modifier_zuus_cloud_oaa:RemoveOnDeath()
   return true
 end
 
-function modifier_zuus_cloud_oaa:OnCreated( kv )
-  if IsServer() then
-    local parent = self:GetParent()
-    self.ability = self:GetAbility()
-    self.lightning_bolt_ability = self:GetCaster():FindAbilityByName("zuus_lightning_bolt")
+function modifier_zuus_cloud_oaa:OnCreated()
+  local parent = self:GetParent()
+  self.ability = self:GetAbility()
 
-    self.Interval = self.ability:GetSpecialValueFor("cloud_bolt_interval")
-    self.Radius = self.ability:GetSpecialValueFor("cloud_radius")
+  self.Interval = self.ability:GetSpecialValueFor("cloud_bolt_interval")
+  self.Radius = self.ability:GetSpecialValueFor("cloud_radius")
+  self.nimbus_pips = self.ability:GetSpecialValueFor("hits_to_kill_tooltip") -- also attacks to destroy
+  self.nimbus_health = self.ability:GetSpecialValueFor("cloud_actual_health")
+
+  if IsServer() then
+    self.lightning_bolt_ability = self:GetCaster():FindAbilityByName("zuus_lightning_bolt")
+    -- Particle
     self.cloud_particle = ParticleManager:CreateParticle("particles/units/heroes/hero_zeus/zeus_cloud.vpcf", PATTACH_ABSORIGIN, parent)
     ParticleManager:SetParticleControl(self.cloud_particle, 0, parent:GetAbsOrigin())
     ParticleManager:SetParticleControl(self.cloud_particle, 1, Vector(self.Radius, 1, 1))
-
     ParticleManager:SetParticleControlEnt(self.cloud_particle, 2, parent, PATTACH_POINT_FOLLOW, "attach_hitloc", parent:GetAbsOrigin(), true)
+
+    -- Start thinking
     self:StartIntervalThink( 0.1 )
     -- Sound
     parent:EmitSound("Hero_Zuus.Cloud.Cast")
@@ -100,6 +105,8 @@ function modifier_zuus_cloud_oaa:DeclareFunctions()
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PHYSICAL,
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_MAGICAL,
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PURE,
+    MODIFIER_PROPERTY_HEALTHBAR_PIPS,
+    --MODIFIER_PROPERTY_HEALTHBAR_PIPS_FRAGILE, -- doesnt work
     MODIFIER_EVENT_ON_ATTACKED,
   }
 end
@@ -116,6 +123,14 @@ function modifier_zuus_cloud_oaa:GetAbsoluteNoDamagePure()
   return 1
 end
 
+function modifier_zuus_cloud_oaa:GetModifierHealthBarPips()
+  return self.nimbus_pips
+end
+
+--function modifier_zuus_cloud_oaa:GetModifierHealthBarPipsFragile()
+  --return self.nimbus_pips
+--end
+
 if IsServer() then
   function modifier_zuus_cloud_oaa:OnAttacked(event)
     local parent = self:GetParent()
@@ -127,23 +142,28 @@ if IsServer() then
     if not attacker or attacker:IsNull() then
       return
     end
-    -- These damage values are ok if total hp of nimbus is 16.
-    local damage = 1
-    if attacker:IsRealHero() then
-      damage = 4
-      if attacker:IsRangedAttacker() then
-        damage = 2
-      end
+
+    local damage_dealt = 4
+    if self.nimbus_health > 0 and self.nimbus_pips > 0 then
+      damage_dealt = math.ceil(self.nimbus_health / self.nimbus_pips) -- 32 / 8 = 4
     end
+    if not attacker:IsRealHero() then
+      -- Creeps and illusions
+      damage_dealt = math.floor(damage_dealt / 4) -- 1
+    elseif not attacker:IsRangedAttacker() then
+      -- Melee heroes (fragile pips imitation)
+      damage_dealt = damage_dealt * 2
+    end
+
     -- To prevent dead nimbuses staying in memory (preventing SetHealth(0) or SetHealth(-value) )
-    if parent:GetHealth() - damage <= 0 then
+    if parent:GetHealth() - damage_dealt <= 0 then
       if attacker:GetTeamNumber() == DOTA_TEAM_NEUTRALS then
         parent:ForceKillOAA(false)
       else
         parent:Kill(self.ability, attacker)
       end
     else
-      parent:SetHealth(parent:GetHealth() - damage)
+      parent:SetHealth(parent:GetHealth() - damage_dealt)
     end
   end
 end
