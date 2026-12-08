@@ -8,7 +8,7 @@
     "Model"                                               "models/props_gameplay/recipe.vmdl"
     //"AbilityTextureName"                                  "custom/recipe/recipe_1"
 
-    "ItemCost"                                            "600"
+    "ItemCost"                                            "300" //OAA, intentionally buffed
     "ItemShopTags"                                        ""
 
     "ItemRecipe"                                          "1"
@@ -47,7 +47,7 @@
 
     // Item Info
     //-------------------------------------------------------------------------------------------------------------
-    "ItemCost"                                            "5400"
+    "ItemCost"                                            "5100" //OAA, intentionally buffed
     "ItemShopTags"                                        "int;hard_to_tag;magic_dmg;mobility;escape;save"
     "ItemQuality"                                         "epic"
     "ItemAliases"                                         "caduceus"
@@ -58,9 +58,9 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_strength"                                    "8 13 18 23 28"
-      "bonus_agility"                                     "8 13 18 23 28"
-      "bonus_intellect"                                   "20 25 30 35 40"
+      "bonus_strength"                                    "6 11 16 21 26" //OAA, intentionally nerfed; Phylactery (6);
+      "bonus_agility"                                     "6 11 16 21 26" //OAA, intentionally nerfed; Phylactery (6);
+      "bonus_intellect"                                   "16 21 26 31 36" //OAA, intentionally nerfed; Phylactery (6); Force Staff (10);
       "bonus_health"                                      "175 275 425 625 875"
       "bonus_health_regen"                                "6 9 12 15 18"
       "bonus_mana_regen"                                  "3 3.25 3.75 4.5 5.5"

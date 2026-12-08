@@ -1879,6 +1879,22 @@
     "file": "items/basic/item_boots.txt",
     "vanilla": null
   },
+  "item_caduceus|AbilityValues/bonus_agility": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "8"
+  },
+  "item_caduceus|AbilityValues/bonus_intellect": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "20"
+  },
+  "item_caduceus|AbilityValues/bonus_strength": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "8"
+  },
+  "item_caduceus|ItemCost": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "5400"
+  },
   "item_clarity|ItemCost": {
     "file": "items/basic/item_clarity.txt",
     "vanilla": "60"
@@ -1898,6 +1914,10 @@
   "item_crellas_crozier|AbilityValues/active_health_steal": {
     "file": "items/item_crellas_crozier.txt",
     "vanilla": "90"
+  },
+  "item_crellas_crozier|AbilityValues/bonus_all_stats": {
+    "file": "items/item_crellas_crozier.txt",
+    "vanilla": "6"
   },
   "item_crellas_crozier|AbilityValues/bonus_health": {
     "file": "items/item_crellas_crozier.txt",
@@ -1971,13 +1991,21 @@
     "file": "items/basic/item_energy_booster.txt",
     "vanilla": "1"
   },
-  "item_essence_distiller|ItemCost": {
-    "file": "items/item_essence_distiller.txt",
-    "vanilla": "1775"
-  },
   "item_ethereal_blade|AbilityUnitDamageType": {
     "file": "items/item_ethereal_blade.txt",
     "vanilla": null
+  },
+  "item_ethereal_blade|AbilityValues/bonus_agility": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
+  },
+  "item_ethereal_blade|AbilityValues/bonus_intellect": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
+  },
+  "item_ethereal_blade|AbilityValues/bonus_strength": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
   },
   "item_flask|AbilityValues/buff_duration": {
     "file": "items/basic/item_flask.txt",
@@ -2327,6 +2355,10 @@
     "file": "items/item_bloodthorn.txt",
     "vanilla": "{\"01\":\"item_orchid*;item_oblivion_staff\"}"
   },
+  "item_recipe_caduceus|ItemCost": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "600"
+  },
   "item_recipe_crellas_crozier|ItemRequirements": {
     "file": "items/item_crellas_crozier.txt",
     "vanilla": "{\"01\":\"item_ghost*;item_soul_booster\"}"
@@ -2559,9 +2591,17 @@
     "file": "items/item_silver_edge.txt",
     "vanilla": null
   },
+  "item_skadi|AbilityValues/bonus_all_stats": {
+    "file": "items/item_skadi.txt",
+    "vanilla": "32"
+  },
   "item_skadi|SpellDispellableType": {
     "file": "items/item_skadi.txt",
     "vanilla": null
+  },
+  "item_sphere|AbilityValues/bonus_all_stats": {
+    "file": "items/item_sphere.txt",
+    "vanilla": "17"
   },
   "item_sphere|ItemCost": {
     "file": "items/item_sphere.txt",
@@ -2571,13 +2611,25 @@
     "file": "items/item_sphere.txt",
     "vanilla": null
   },
+  "item_starforge|AbilityValues/bonus_agility": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "24"
+  },
   "item_starforge|AbilityValues/bonus_intellect": {
     "file": "items/item_starforge.txt",
     "vanilla": "40"
   },
+  "item_starforge|AbilityValues/bonus_strength": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "24"
+  },
   "item_starforge|AbilityValues/building_damage_pct": {
     "file": "items/item_starforge.txt",
     "vanilla": "75"
+  },
+  "item_starforge|AbilityValues/impact_damage_units_pct_health": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "15.0"
   },
   "item_starforge|AbilityValues/spell_amp": {
     "file": "items/item_starforge.txt",

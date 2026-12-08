@@ -61,13 +61,12 @@
     "IsTempestDoubleClonable"                             "0"
     "ItemDisassembleRule"                                 "DOTA_ITEM_DISASSEMBLE_NEVER"
 
-
     // Special
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
       "bonus_health"                                      "150 250 400 600 850"
-      "bonus_all_stats"                                   "5 10 15 20 25"
+      "bonus_all_stats"                                   "4 9 14 19 24"
       "aura_radius"
       {
         "value"                                           "1200"

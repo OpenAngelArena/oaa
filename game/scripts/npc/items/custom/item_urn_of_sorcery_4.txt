@@ -61,78 +61,19 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "01"
-      {
-
-        "max_charges"                                     "20 24 28 32"
-      }
-      "02"
-      {
-
-        "charge_radius"                                   "1200"
-      }
-      "03"
-      {
-
-        "bonus_all_stats"                                 "12 24 36 48"
-      }
-      "04"
-      {
-
-        "mana_regen"                                      "2 3 4 6"
-      }
-      "05"
-      {
-
-        "bonus_armor"                                     "7 12 18 25"
-      }
-      "06"
-      {
-
-        "soul_damage_interval"                            "1"
-      }
-      "07"
-      {
-
-        "soul_heal_amount"                                "400 700 1000 1300"
-      }
-      "08"
-      {
-
-        "soul_damage_amount"                              "150 250 350 400"
-      }
-      "09"
-      {
-
-        "soul_heal_duration"                              "8.0"
-      }
-      "10"
-      {
-
-        "soul_damage_duration"                            "8.0"
-      }
-      "11"
-      {
-
-        "soul_release_radius"                             "950"
-      }
-      "12"
-      {
-
-        "aura_health_regen"                               "4 9 14 20"
-      }
-      "13"
-      {
-
-        "aura_radius"                                     "900"
-      }
-    }
-
-    "precache"
-    {
-      "particle"                                          "particles/items2_fx/urn_of_shadows_heal.vpcf"
-      "particle"                                          "particles/items2_fx/urn_of_shadows_damage.vpcf"
-      "soundfile"                                         "soundevents/game_sounds_items.vsndevts"
+      "bonus_all_stats"                                   "12 24 36 48"
+      "mana_regen"                                        "2 3 4 6"
+      "bonus_armor"                                       "7 12 18 25"
+      "max_charges"                                       "20 24 28 32"
+      "charge_radius"                                     "1200"
+      "soul_damage_interval"                              "1"
+      "soul_heal_amount"                                  "400 700 1000 1300"
+      "soul_damage_amount"                                "150 250 350 400"
+      "soul_heal_duration"                                "8.0"
+      "soul_damage_duration"                              "8.0"
+      "soul_release_radius"                               "950"
+      "aura_health_regen"                                 "4 9 14 20"
+      "aura_radius"                                       "900"
     }
   }
 }
