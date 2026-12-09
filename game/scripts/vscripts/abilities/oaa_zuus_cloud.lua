@@ -168,6 +168,18 @@ if IsServer() then
   end
 end
 
+function modifier_zuus_cloud_oaa:GetPriority()
+  return MODIFIER_PRIORITY_SUPER_ULTRA + 10000
+end
+
+function modifier_zuus_cloud_oaa:CheckState()
+  return {
+    [MODIFIER_STATE_MAGIC_IMMUNE] = true,
+    --[MODIFIER_STATE_NOT_ON_MINIMAP] = true,
+    [MODIFIER_STATE_CANNOT_BE_MOTION_CONTROLLED] = true,
+  }
+end
+
 function modifier_zuus_cloud_oaa:OnIntervalThink()
   if self.LastStrike == nil or GameRules:GetDOTATime(false, false) - self.LastStrike > self.Interval then
     local caster = self:GetCaster()
@@ -285,6 +297,7 @@ function modifier_zuus_cloud_oaa:CastLightningBolt(target)
   end
 end
 
+---------------------------------------------------------------------------------------------------
 
 modifier_zuus_bolt_true_sight = class(ModifierBaseClass)
 
