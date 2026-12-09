@@ -43,6 +43,7 @@ const urls = [
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_bane.txt',
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_batrider.txt',
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_beastmaster.txt',
+  'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_bex.txt',
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_bloodseeker.txt',
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_bounty_hunter.txt',
   'https://raw.githubusercontent.com/dotabuff/d2vpkr/refs/heads/master/dota/scripts/npc/heroes/npc_dota_hero_brewmaster.txt',
