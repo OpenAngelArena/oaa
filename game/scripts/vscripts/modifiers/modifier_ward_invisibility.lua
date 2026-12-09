@@ -130,7 +130,7 @@ if IsServer() then
       if attacker:GetTeamNumber() == DOTA_TEAM_NEUTRALS then
         parent:ForceKillOAA(false)
       else
-        parent:Kill(ability, attacker)
+        parent:Kill(nil, attacker)
       end
     else
       parent:SetHealth(parent:GetHealth() - damage_dealt)
