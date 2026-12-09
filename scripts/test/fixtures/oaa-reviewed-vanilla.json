@@ -319,6 +319,14 @@
     "file": "abilities/beastmaster_wild_axes.txt",
     "vanilla": "65"
   },
+  "bex_madness|AbilityValues/bonus_magic_damage": {
+    "file": "abilities/bex_madness.txt",
+    "vanilla": "{\"hero_levelup\":\"+8\",\"levelup_interval\":\"1\",\"value\":\"20\"}"
+  },
+  "bex_madness|AbilityValues/madness_on_hit": {
+    "file": "abilities/bex_madness.txt",
+    "vanilla": "{\"hero_levelup\":\"+1\",\"levelup_interval\":\"3\",\"value\":\"5\"}"
+  },
   "big_thunder_lizard_wardrums_aura|AbilityValues/accuracy": {
     "file": "abilities/neutrals/neutral_wardrums_aura.txt",
     "vanilla": "{\"value\":\"40 43 46 51\"}"
