@@ -106,6 +106,9 @@ function ModifyAbilitiesFilter:ModifierFilter(keys)
     end
   elseif modifier_name == "modifier_item_overwhelming_blink_debuff" and ability_name ~= "item_overwhelming_blink" then
     victim:AddNewModifier(caster, ability, "modifier_item_overwhelming_blink_debuff_oaa", {duration = modifier_duration})
+  elseif modifier_name == "modifier_item_meteor_hammer_burn" and victim:IsOAABoss() then
+    victim:AddNewModifier(caster, ability, "modifier_item_starforge_oaa_dot", {duration = modifier_duration})
+    return false
   end
 
   local real_caster = caster
@@ -156,6 +159,8 @@ function ModifyAbilitiesFilter:ModifierFilter(keys)
           modifier_item_bloodstone_drained = true, -- not intended
           modifier_item_bubble_orb_effect_cd = true, -- not intended
           modifier_item_buckler_effect = true, -- aura
+          modifier_item_caduceus_enemy_cooldown = true, -- not intended
+          modifier_item_caduceus_ally_cooldown = true, -- not intended
           modifier_item_crimson_guard_nostack = true, -- like Largo Encore
           modifier_item_forcestaff_active = true, -- like Largo Encore
           modifier_item_harpoon_internal_cd = true, -- not intended

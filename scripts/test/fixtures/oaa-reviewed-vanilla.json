@@ -799,6 +799,10 @@
     "file": "abilities/dark_seer_vacuum.txt",
     "vanilla": "70 130 190 250"
   },
+  "dark_seer_wall_of_replica|AbilityCooldown": {
+    "file": "abilities/dark_seer_wall_of_replica.txt",
+    "vanilla": "80 80 80"
+  },
   "dark_seer_wall_of_replica|AbilityValues/replica_damage_incoming": {
     "file": "abilities/dark_seer_wall_of_replica.txt",
     "vanilla": "100"
@@ -1815,6 +1819,26 @@
     "file": "items/item_armlet.txt",
     "vanilla": null
   },
+  "item_berserkers_sabatons|AbilityValues/bonus_attack_speed": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "30"
+  },
+  "item_berserkers_sabatons|AbilityValues/bonus_damage": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "40"
+  },
+  "item_berserkers_sabatons|AbilityValues/unholy_bonus_armor": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "5"
+  },
+  "item_berserkers_sabatons|AbilityValues/unholy_bonus_damage": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "40"
+  },
+  "item_berserkers_sabatons|ItemCost": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "5950"
+  },
   "item_bfury|AbilityValues/bonus_damage": {
     "file": "items/item_bfury.txt",
     "vanilla": "50"
@@ -1855,6 +1879,22 @@
     "file": "items/basic/item_boots.txt",
     "vanilla": null
   },
+  "item_caduceus|AbilityValues/bonus_agility": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "8"
+  },
+  "item_caduceus|AbilityValues/bonus_intellect": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "20"
+  },
+  "item_caduceus|AbilityValues/bonus_strength": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "8"
+  },
+  "item_caduceus|ItemCost": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "5400"
+  },
   "item_clarity|ItemCost": {
     "file": "items/basic/item_clarity.txt",
     "vanilla": "60"
@@ -1875,6 +1915,10 @@
     "file": "items/item_crellas_crozier.txt",
     "vanilla": "90"
   },
+  "item_crellas_crozier|AbilityValues/bonus_all_stats": {
+    "file": "items/item_crellas_crozier.txt",
+    "vanilla": "6"
+  },
   "item_crellas_crozier|AbilityValues/bonus_health": {
     "file": "items/item_crellas_crozier.txt",
     "vanilla": "450"
@@ -1886,10 +1930,6 @@
   "item_crimson_guard|AbilityCooldown": {
     "file": "items/item_crimson_guard.txt",
     "vanilla": "40.0"
-  },
-  "item_crimson_guard|AbilityValues/bonus_armor": {
-    "file": "items/item_crimson_guard.txt",
-    "vanilla": "5"
   },
   "item_demon_edge|SecretShop": {
     "file": "items/basic/item_demon_edge.txt",
@@ -1951,13 +1991,21 @@
     "file": "items/basic/item_energy_booster.txt",
     "vanilla": "1"
   },
-  "item_essence_distiller|ItemCost": {
-    "file": "items/item_essence_distiller.txt",
-    "vanilla": "1775"
-  },
   "item_ethereal_blade|AbilityUnitDamageType": {
     "file": "items/item_ethereal_blade.txt",
     "vanilla": null
+  },
+  "item_ethereal_blade|AbilityValues/bonus_agility": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
+  },
+  "item_ethereal_blade|AbilityValues/bonus_intellect": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
+  },
+  "item_ethereal_blade|AbilityValues/bonus_strength": {
+    "file": "items/item_ethereal_blade.txt",
+    "vanilla": "25"
   },
   "item_flask|AbilityValues/buff_duration": {
     "file": "items/basic/item_flask.txt",
@@ -2243,10 +2291,6 @@
     "file": "items/item_pipe.txt",
     "vanilla": "3725"
   },
-  "item_pipe|SpellDispellableType": {
-    "file": "items/item_pipe.txt",
-    "vanilla": "SPELL_DISPELLABLE_YES"
-  },
   "item_platemail|SecretShop": {
     "file": "items/basic/item_platemail.txt",
     "vanilla": "1"
@@ -2287,6 +2331,10 @@
     "file": "items/blinks/item_arcane_blink.txt",
     "vanilla": "{\"01\":\"item_blink*;item_mystic_staff\"}"
   },
+  "item_recipe_berserkers_sabatons|ItemCost": {
+    "file": "items/item_berserkers_sabatons.txt",
+    "vanilla": "2000"
+  },
   "item_recipe_berserkers_sabatons|ItemRequirements": {
     "file": "items/item_berserkers_sabatons.txt",
     "vanilla": "{\"01\":\"item_phase_boots*;item_armlet\"}"
@@ -2306,6 +2354,10 @@
   "item_recipe_bloodthorn|ItemRequirements": {
     "file": "items/item_bloodthorn.txt",
     "vanilla": "{\"01\":\"item_orchid*;item_oblivion_staff\"}"
+  },
+  "item_recipe_caduceus|ItemCost": {
+    "file": "items/item_caduceus.txt",
+    "vanilla": "600"
   },
   "item_recipe_crellas_crozier|ItemRequirements": {
     "file": "items/item_crellas_crozier.txt",
@@ -2479,21 +2531,9 @@
     "file": "items/item_sange_and_yasha.txt",
     "vanilla": "16"
   },
-  "item_sange_and_yasha|AbilityValues/movement_speed_percent_bonus": {
-    "file": "items/item_sange_and_yasha.txt",
-    "vanilla": "10"
-  },
-  "item_sange_and_yasha|AbilityValues/movement_speed_percent_bonus_melee": {
-    "file": "items/item_sange_and_yasha.txt",
-    "vanilla": "10"
-  },
   "item_sange_and_yasha|AbilityValues/slow_resistance": {
     "file": "items/item_sange_and_yasha.txt",
     "vanilla": "30"
-  },
-  "item_sange_and_yasha|AbilityValues/status_resistance": {
-    "file": "items/item_sange_and_yasha.txt",
-    "vanilla": "16"
   },
   "item_satanic|AbilityCooldown": {
     "file": "items/item_satanic.txt",
@@ -2551,9 +2591,21 @@
     "file": "items/item_silver_edge.txt",
     "vanilla": null
   },
+  "item_skadi|AbilityValues/bonus_all_stats": {
+    "file": "items/item_skadi.txt",
+    "vanilla": "32"
+  },
   "item_skadi|SpellDispellableType": {
     "file": "items/item_skadi.txt",
     "vanilla": null
+  },
+  "item_skadi|SpellImmunityType": {
+    "file": "items/item_skadi.txt",
+    "vanilla": null
+  },
+  "item_sphere|AbilityValues/bonus_all_stats": {
+    "file": "items/item_sphere.txt",
+    "vanilla": "17"
   },
   "item_sphere|ItemCost": {
     "file": "items/item_sphere.txt",
@@ -2563,13 +2615,25 @@
     "file": "items/item_sphere.txt",
     "vanilla": null
   },
+  "item_starforge|AbilityValues/bonus_agility": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "24"
+  },
   "item_starforge|AbilityValues/bonus_intellect": {
     "file": "items/item_starforge.txt",
     "vanilla": "40"
   },
+  "item_starforge|AbilityValues/bonus_strength": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "24"
+  },
   "item_starforge|AbilityValues/building_damage_pct": {
     "file": "items/item_starforge.txt",
     "vanilla": "75"
+  },
+  "item_starforge|AbilityValues/impact_damage_units_pct_health": {
+    "file": "items/item_starforge.txt",
+    "vanilla": "15.0"
   },
   "item_starforge|AbilityValues/spell_amp": {
     "file": "items/item_starforge.txt",

@@ -12,7 +12,7 @@
 
     // Item Info
     //-------------------------------------------------------------------------------------------------------------
-    "ItemCost"                                            "300" //OAA
+    "ItemCost"                                            "200" //OAA, intentionally buffed
     "ItemShopTags"                                        ""
 
     // Recipe
@@ -44,7 +44,7 @@
 
     // Item Info
     //-------------------------------------------------------------------------------------------------------------
-    "ItemCost"                                            "4500" //OAA
+    "ItemCost"                                            "4400" //OAA, intentionally buffed
     "ItemShopTags"                                        "regen_health;regen_mana;str;agi;int;hard_to_tag"
     "ItemQuality"                                         "epic"
     "ItemAliases"                                         "ls;linken's sphere;linkens"
@@ -61,7 +61,7 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_all_stats"                                   "17 22 27 32 37"
+      "bonus_all_stats"                                   "15 20 25 30 35" //OAA, intentionally nerfed
       "bonus_health_regen"                                "6.5 9.5 12.5 15.5 18.5"
       "bonus_mana_regen"                                  "4.25 4.5 5 5.75 6.75"
       "block_cooldown"                                    "14.0 13.0 12.0 11.0 10.0"

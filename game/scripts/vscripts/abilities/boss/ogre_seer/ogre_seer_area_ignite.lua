@@ -5,6 +5,12 @@ ogre_seer_area_ignite = class(AbilityBaseClass)
 
 ----------------------------------------------------------------------------------------
 
+function ogre_seer_area_ignite:Precache(context)
+  PrecacheResource("particle", "particles/units/heroes/hero_ogre_magi/ogre_magi_ignite.vpcf", context)
+  PrecacheResource("particle", "particles/magma_boss/magma.vpcf", context)
+  PrecacheResource("particle", "particles/units/heroes/hero_ogre_magi/ogre_magi_ignite_debuff.vpcf", context)
+end
+
 function ogre_seer_area_ignite:OnSpellStart()
   local caster = self:GetCaster()
   local vTargetPositions = { }

@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // Creed of Omniscience - custom neutral tier 3 item
+  // Creed of Omniscience - custom neutral tier 4 item
   //=================================================================================================================
   "item_creed_of_omniscience"
   {
@@ -16,7 +16,8 @@
     //-------------------------------------------------------------------------------------------------------------
     "ItemCost"                                            "0"
     "ItemSellable"                                        "0"
-    "ItemIsNeutralPassiveDrop"                            "1"
+    "ItemIsNeutralPassiveDrop"                            "0"
+    "ItemIsNeutralActiveDrop"                             "1"
     "ItemPurchasable"                                     "0"
 
     "Model"                                               "models/props_gameplay/neutral_box.vmdl"
@@ -26,10 +27,10 @@
     "AbilityValues"
     {
       "bonus_move_speed"                                  "25"
-      "bonus_strength"                                    "10"
-      "bonus_intelligence"                                "10"
-      "bonus_mana"                                        "200"
-      "bonus_hp_regen"                                    "6"
+      "bonus_strength"                                    "0" // 10
+      "bonus_intelligence"                                "0" // 10
+      "bonus_mana"                                        "0" // 200
+      "bonus_hp_regen"                                    "0" // 6
       "bonus_cast_range"                                  "125"
       "bonus_turn_rate"                                   "50"
       // "bonus_attack_projectile_speed"                   "600"

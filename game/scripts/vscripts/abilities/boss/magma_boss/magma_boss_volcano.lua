@@ -290,7 +290,7 @@ end
 
 ---------------------------------------------------------------------------------------------------
 
-modifier_magma_boss_volcano_thinker = class (ModifierBaseClass)
+modifier_magma_boss_volcano_thinker = class(ModifierBaseClass)
 
 function modifier_magma_boss_volcano_thinker:IsHidden()
   return true
@@ -314,6 +314,7 @@ function modifier_magma_boss_volcano_thinker:DeclareFunctions()
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PHYSICAL,
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_MAGICAL,
     MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PURE,
+    MODIFIER_PROPERTY_HEALTHBAR_PIPS,
     MODIFIER_EVENT_ON_ATTACK_LANDED,
   }
 end
@@ -484,6 +485,7 @@ end
 function modifier_magma_boss_volcano_thinker:CheckState()
   local state = {
     [MODIFIER_STATE_NO_UNIT_COLLISION] = true,
+    [MODIFIER_STATE_MAGIC_IMMUNE] = true,
   }
   if self.bErupted == false then
     state[MODIFIER_STATE_NO_HEALTH_BAR] = true
@@ -581,14 +583,16 @@ if IsServer() then
       return
     end
 
+    local volcano_hp = parent:GetMaxHealth()
+    local volcano_pips = 6
     local ability = self:GetAbility()
-    local damage_dealt = 1
-    if attacker:IsRealHero() then
-      if ability and not ability:IsNull() then
-        damage_dealt = math.ceil(ability:GetSpecialValueFor("totem_health") / ability:GetSpecialValueFor("totem_hero_attacks_to_destroy"))
-      else
-        damage_dealt = 6
-      end
+    if ability and not ability:IsNull() then
+      volcano_hp = ability:GetSpecialValueFor("totem_health")
+      volcano_pips = ability:GetSpecialValueFor("totem_hero_attacks_to_destroy")
+    end
+    local damage_dealt = math.ceil(volcano_hp/volcano_pips)
+    if not attacker:IsRealHero() then
+      damage_dealt = math.floor(damage_dealt / 4)
     end
 
     -- To prevent dead staying in memory (preventing SetHealth(0) or SetHealth(-value) )
@@ -618,6 +622,10 @@ end
 
 function modifier_magma_boss_volcano_thinker:GetDisableHealing()
   return 1
+end
+
+function modifier_magma_boss_volcano_thinker:GetModifierHealthBarPips()
+  return self:GetAbility():GetSpecialValueFor("totem_hero_attacks_to_destroy")
 end
 
 function modifier_magma_boss_volcano_thinker:GetMagmaRadius()

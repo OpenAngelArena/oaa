@@ -89,6 +89,8 @@ LinkLuaModifier("modifier_slark_shadow_dance_oaa", "modifiers/modifyabilitiesfil
 LinkLuaModifier("modifier_item_overwhelming_blink_debuff_oaa", "modifiers/modifyabilitiesfilter/overwhelming_blink_fix.lua", LUA_MODIFIER_MOTION_NONE)
 -- Rubick custom Fade Bolt modifier for bosses
 --LinkLuaModifier("modifier_rubick_fade_bolt_debuff_oaa_boss", "modifiers/modifyabilitiesfilter/rubick_fade_bolt_oaa_boss.lua", LUA_MODIFIER_MOTION_NONE)
+-- Starforge modifier for bosses
+LinkLuaModifier("modifier_item_starforge_oaa_dot", "modifiers/modifyabilitiesfilter/starforge_boss_override.lua", LUA_MODIFIER_MOTION_NONE)
 
 -- Custom Wards Buttons
 LinkLuaModifier("modifier_ward_invisibility", "modifiers/modifier_ward_invisibility.lua", LUA_MODIFIER_MOTION_NONE)

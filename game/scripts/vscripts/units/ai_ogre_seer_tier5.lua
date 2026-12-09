@@ -155,7 +155,13 @@ function Bloodlust( hUnit )
   local ability = thisEntity.BloodlustAbility
   local cast_point = ability:GetCastPoint()
 
-  thisEntity:CastAbilityOnTarget( hUnit, ability, thisEntity:entindex() ) -- maybe wrong third argument, replace with ExecuteOrderFromTable?
+  ExecuteOrderFromTable({
+    UnitIndex = thisEntity:entindex(),
+    OrderType = DOTA_UNIT_ORDER_CAST_TARGET,
+    TargetIndex = hUnit:entindex(),
+    AbilityIndex = ability:entindex(),
+    Queue = false,
+  })
 
   return cast_point + 0.1
 end
@@ -166,7 +172,13 @@ function IgniteArea( hEnemy )
   local ability = thisEntity.IgniteAbility
   local cast_point = ability:GetCastPoint()
 
-  thisEntity:CastAbilityOnPosition( hEnemy:GetOrigin(), ability, thisEntity:entindex() ) -- maybe wrong third argument, replace with ExecuteOrderFromTable?
+  ExecuteOrderFromTable({
+    UnitIndex = thisEntity:entindex(),
+    OrderType = DOTA_UNIT_ORDER_CAST_POSITION,
+    AbilityIndex = ability:entindex(),
+    Position = hEnemy:GetAbsOrigin(),
+    Queue = false,
+  })
 
   return cast_point + 0.1
 end

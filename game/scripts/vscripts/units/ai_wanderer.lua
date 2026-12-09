@@ -226,7 +226,14 @@ function WandererThink ()
         thisEntity:DispelWeirdDebuffs()
 
         local cast_point = thisEntity.netAbility:GetCastPoint()
-        thisEntity:CastAbilityOnTarget(nearestEnemy, thisEntity.netAbility, thisEntity:entindex())
+
+        ExecuteOrderFromTable({
+          UnitIndex = thisEntity:entindex(),
+          OrderType = DOTA_UNIT_ORDER_CAST_TARGET,
+          TargetIndex = nearestEnemy:entindex(),
+          AbilityIndex = thisEntity.netAbility:entindex(),
+          Queue = false,
+        })
 
         return cast_point + 0.1
       end

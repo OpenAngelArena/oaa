@@ -63,47 +63,14 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "01"
-      {
-
-        "bonus_all_stats"                                 "8 14 21 35"
-      }
-      "02"
-      {
-
-        "bonus_attack_speed"                              "25 30 35 40"
-      }
-      // Glimmer Cape Parameters
-      "03"
-      {
-
-        "bonus_magical_armor"                             "15 20 25 30"
-      }
-      "04"
-      {
-
-        "duration"                                        "5.0"
-      }
-      "05"
-      {
-
-        "extra_spell_damage_percent"                      "0" // Zero Spell Amp from Ghost Scepter
-      }
-      "06"
-      {
-
-        "fade_delay"                                      "0.6"
-      }
-      "07"
-      {
-
-        "active_magical_armor"                            "30 36 42 50"
-      }
-      "08"
-      {
-
-        "range_tooltip"                                   "1000 1200 1400 1600"
-      }
+      "bonus_all_stats"                                   "8 14 21 35"
+      "bonus_attack_speed"                                "25 30 35 40"
+      "bonus_magical_armor"                               "15 20 25 30"
+      "duration"                                          "5.0"
+      "extra_spell_damage_percent"                        "0"
+      "fade_delay"                                        "0.6"
+      "active_magical_armor"                              "30 36 42 50"
+      "range_tooltip"                                     "1000 1200 1400 1600"
     }
   }
 }

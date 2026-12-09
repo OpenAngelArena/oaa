@@ -41,7 +41,7 @@
     // Stats
     //-------------------------------------------------------------------------------------------------------------
     "AbilityCooldown"                                     "20.0 18.0 16.0 13.0"
-    "AbilitySharedCooldown"                               "item_black_king_bar"
+    "AbilitySharedCooldown"                               "avatar"
     "AbilityCastRange"                                    "1200"
 
     // Item Info
@@ -60,67 +60,18 @@
 
     "AbilityValues"
     {
-      //Wand Stats:
-      "01"
-      {
-
-        "max_charges"                                     "99"
-      }
-      "02"
-      {
-
-        "charge_radius"                                   "1200"
-      }
-      "03"
-      {
-
-        "bonus_strength"                                  "20 30 40 55"
-      }
-      "04"
-      {
-
-        "bonus_agility"                                   "0"
-      }
-      "05"
-      {
-
-        "bonus_intellect"                                 "0"
-      }
-      "06"
-      {
-
-        "bonus_damage"                                    "48 72 96 120"
-      }
-      "07"
-      {
-
-        "restore_per_charge"                              "0"
-      }
-      "08"
-      {
-
-        "duration"                                        "0.1"    //RamonNZ: This needs to be left as a placeholder and kept low. This duration key is overwritten based on number of charges, but the lua script doesn't seem to be able to lessen the duration if we make it high.
-      }
-      "09"
-      {
-
-        "charge_decay_time"                               "10"    //RamonNZ: New KV - Each added charge will decay at this time interval.
-      }
-      "10"
-      {
-
-        "immunity_time_per_charge"                        "1"
-      }
-      "11"
-      {
-
-        "cooldown_time_per_charge"                        "5"
-      }
-      "12"
-      {
-
-        "model_scale"                                     "34 38 42 45"     // Percentage over model scale
-      }
+      "bonus_strength"                                    "20 30 40 55"
+      "bonus_agility"                                     "0"
+      "bonus_intellect"                                   "0"
+      "bonus_damage"                                      "48 72 96 120"
+      "max_charges"                                       "99"
+      "charge_radius"                                     "1200"
+      "restore_per_charge"                                "0"
+      "duration"                                          "0.1"
+      "charge_decay_time"                                 "10"
+      "immunity_time_per_charge"                          "1"
+      "cooldown_time_per_charge"                          "5"
+      "model_scale"                                       "34 38 42 45"
     }
   }
 }

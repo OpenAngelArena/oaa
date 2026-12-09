@@ -336,6 +336,7 @@ function modifier_item_ghost_king_bar_aura_effect:DeclareFunctions()
 end
 
 function modifier_item_ghost_king_bar_aura_effect:GetModifierConstantHealthRegen()
+  -- Cheater
   if self:GetParent():HasModifier("modifier_item_headdress_aura") then
     return 0
   end

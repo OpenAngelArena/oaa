@@ -8,7 +8,7 @@
     "Model"                                               "models/props_gameplay/recipe.vmdl"
     //"AbilityTextureName"                                  "custom/recipe/recipe_1"
 
-    "ItemCost"                                            "2000"
+    "ItemCost"                                            "1200" //OAA, intentionally changed
     "ItemShopTags"                                        ""
 
     "ItemRecipe"                                          "1"
@@ -43,7 +43,7 @@
 
     // Item Info
     //-------------------------------------------------------------------------------------------------------------
-    "ItemCost"                                            "5950"
+    "ItemCost"                                            "5150" //OAA, intentionally changed
     "ItemShopTags"                                        "damage;attack_speed;armor;regen_health;move_speed;hard_to_tag"
     "ItemQuality"                                         "epic"
     "ItemAliases"                                         "berserker's sabatons;sabatons;berserkers sabatons"
@@ -56,16 +56,16 @@
     {
       "bonus_movement_speed_ranged"                       "45 50 55 60 65"
       "bonus_movement_speed_melee"                        "55 60 65 70 75"
-      "bonus_damage"                                      "40 50 65 85 110"
-      "bonus_attack_speed"                                "30 35 40 45 50"
-      "bonus_armor"                                       "10 11 13 16 20"
-      "bonus_health_regen"                                "5 8 11 14 17"
+      "bonus_damage"                                      "30 40 55 75 100" //OAA, intentionally nerfed; Armlet (15); Phase Boots (15);
+      "bonus_attack_speed"                                "25 30 35 40 45" //OAA, intentionally nerfed; Armlet (25)
+      "bonus_armor"                                       "10 11 13 16 20" // Armlet (6); Phase Boots (4);
+      "bonus_health_regen"                                "5 8 11 14 17" // Armlet (5);
       "phase_movement_speed"                              "20 22 24 26 28"
       "phase_movement_speed_range"                        "10 11 12 13 14"
-      "unholy_bonus_damage"                               "40 50 65 85 110"
-      "unholy_bonus_strength"                             "30 35 45 60 80" // 0.1 hp regen per STR
-      "unholy_bonus_armor"                                "5 6 7 8 9"
-      "unholy_bonus_slow_resistance"                      "40 42 44 46 48"
+      "unholy_bonus_damage"                               "35 45 60 80 105" //OAA, intentionally nerfed; Armlet (35)
+      "unholy_bonus_strength"                             "30 35 45 60 80" // 0.1 hp regen per STR; Armlet (25);
+      "unholy_bonus_armor"                                "4 5 6 7 8" //OAA, intentionally nerfed; Armlet (4);
+      "unholy_bonus_slow_resistance"                      "40 42 44 46 48" // max slow resist
       "unholy_health_drain_per_second"                    "45 65 90 120 155"
       "unholy_health_drain_pct_per_second"                "0"
       "toggle_cooldown"                                   "0.036"

@@ -102,15 +102,17 @@ function sohei_polarizing_palm:OnSpellStart()
     target:InterruptMotionControllers(false)
   end
 
-  -- Sounds
-  if not isTargetAnEnemy then
-    target:EmitSound("Sohei.Dash")
-    -- Distance for allies is affected by Nullifier
-    distance = target:GetValueChangedByKnockbackAmplification(distance)
-  else
+  -- Sounds and distance
+  if isTargetAnEnemy then
+    -- Sound for enemies
     target:EmitSound("Sohei.Momentum")
-    -- Distance for enemies is reduced with Knockback resistance
+    -- Knockback Resistance
     distance = target:GetValueChangedByKnockbackResistance(distance)
+  else
+    -- Sound for allies
+    target:EmitSound("Sohei.Dash")
+    -- Forced Movement Reduction
+    distance = target:GetValueChangedByKnockbackAmplification(distance)
   end
 
   -- Apply motion controller
@@ -152,25 +154,29 @@ function sohei_polarizing_palm:OnSpellStart()
 end
 
 ---------------------------------------------------------------------------------------------------
--- Repulsive Palm motion controller
+-- Repulsive Palm motion controller (works like Psychic Headband)
 modifier_sohei_polarizing_palm_movement = class(ModifierBaseClass)
 
-function modifier_sohei_polarizing_palm_movement:IsDebuff()
-  local parent = self:GetParent()
+function modifier_sohei_polarizing_palm_movement:IsDebuff() -- true for enemies, false for allies
   local caster = self:GetCaster()
-
-  return parent:GetTeamNumber() ~= caster:GetTeamNumber()
+  if caster and not caster:IsNull() then
+    return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
+  else
+    return false
+  end
 end
 
 function modifier_sohei_polarizing_palm_movement:IsHidden()
   return true
 end
 
-function modifier_sohei_polarizing_palm_movement:IsPurgable()
-  local parent = self:GetParent()
+function modifier_sohei_polarizing_palm_movement:IsPurgable() -- true for enemies, false for allies
   local caster = self:GetCaster()
-
-  return parent:GetTeamNumber() ~= caster:GetTeamNumber()
+  if caster and not caster:IsNull() then
+    return self:GetParent():GetTeamNumber() ~= caster:GetTeamNumber()
+  else
+    return false
+  end
 end
 
 function modifier_sohei_polarizing_palm_movement:DeclareFunctions()
@@ -245,12 +251,10 @@ if IsServer() then
     local caster = self:GetCaster()
     local casterTeam = caster:GetTeamNumber()
 
-    -- Check if an ally and if affected by nullifier
-    local isParentNullified = parentTeam == casterTeam and parent:HasModifier("modifier_item_nullifier_mute")
     -- Check if enemy and if spell-immune or under dispel orb effect
     local isParentDispelled = parentTeam ~= casterTeam and (parent:HasModifier("modifier_item_dispel_orb_active") or parent:IsMagicImmune())
 
-    if isParentNullified or isParentDispelled then
+    if isParentDispelled then
       self:Destroy()
       return
     end

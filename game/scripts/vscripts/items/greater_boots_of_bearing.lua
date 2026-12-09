@@ -399,6 +399,7 @@ end
 
 function modifier_item_greater_boots_of_bearing_endurance_aura_effect:GetModifierMoveSpeedBonus_Constant()
   local parent = self:GetParent()
+  -- Cheater
   if parent:HasModifier("modifier_item_boots_of_bearing_aura") or parent:HasModifier("modifier_item_ancient_janggo_aura") then
     return 0
   end
@@ -407,6 +408,7 @@ end
 
 function modifier_item_greater_boots_of_bearing_endurance_aura_effect:GetModifierConstantHealthRegen()
   local parent = self:GetParent()
+  -- Cheater
   if parent:HasModifier("modifier_item_boots_of_bearing_aura") or parent:HasModifier("modifier_item_ancient_janggo_aura") or parent:HasModifier("modifier_item_headdress_aura") then
     return 0
   end

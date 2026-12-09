@@ -27,7 +27,6 @@ function sohei_wholeness_of_body:OnSpellStart()
 
   -- Remove debuffs that are removed only with BKB/Spell Immunity/Debuff Immunity
   --caster:RemoveModifierByName("modifier_slark_pounce_leash")
-  --caster:RemoveModifierByName("modifier_invoker_deafening_blast_disarm")
 
   -- Buff Amp
   local real_buff_duration = GetValueChangedByBuffAmplification(self:GetSpecialValueFor("duration"), target, caster)

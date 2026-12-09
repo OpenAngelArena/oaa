@@ -75,24 +75,6 @@ if IsClient() then
   end
 end
 
-function sohei_dash:CastFilterResultLocation(location)
-  local caster = self:GetCaster()
-
-  if caster:HasModifier("modifier_item_nullifier_mute") or caster:HasModifier("modifier_shadow_demon_purge_slow") then
-    return UF_FAIL_CUSTOM
-  end
-
-  return UF_SUCCESS
-end
-
-function sohei_dash:GetCustomCastErrorLocation(location)
-  local caster = self:GetCaster()
-
-  if caster:HasModifier("modifier_item_nullifier_mute") or caster:HasModifier("modifier_shadow_demon_purge_slow") then
-    return "#oaa_hud_error_cast_while_nullified"
-  end
-end
-
 function sohei_dash:OnSpellStart()
   local caster = self:GetCaster()
   local target_loc = self:GetCursorPosition()
@@ -129,6 +111,9 @@ function sohei_dash:OnSpellStart()
 
   -- Dash sound
   caster:EmitSound("Sohei.Dash")
+
+  -- Forced Movement Reduction
+  distance = caster:GetValueChangedByKnockbackAmplification(distance)
 
   -- Apply motion controller
   caster:AddNewModifier(caster, self, "modifier_sohei_dash_movement", {
@@ -355,7 +340,7 @@ function modifier_sohei_dash_movement:IsHidden()
 end
 
 function modifier_sohei_dash_movement:IsPurgable()
-  return true
+  return false
 end
 
 function modifier_sohei_dash_movement:DeclareFunctions()
@@ -503,7 +488,9 @@ if IsServer() then
         if enemy and not enemy:IsNull() then
           if enemy:IsAlive() then
             -- Instant attack
+            local caster_debuff = caster:AddNewModifier(caster, ability, "modifier_suppress_cleave_oaa", {})
             caster:PerformAttack(enemy, true, true, true, false, bUseProjectile, false, true)
+            caster_debuff:Destroy()
           end
         end
       end
@@ -517,10 +504,8 @@ if IsServer() then
 
     -- Check if rooted or leashed
     local isRootedOrLeashed = parent:IsRooted() or parent:IsLeashedOAA()
-    -- Check if affected by continous dispel
-    local isNullified = parent:HasModifier("modifier_item_nullifier_mute")
 
-    if isRootedOrLeashed or isNullified then
+    if isRootedOrLeashed then
       self:Destroy()
       return
     end

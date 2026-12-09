@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // Angel Heart - custom neutral tier 1 item
+  // Angel Heart - custom neutral tier 4 item
   //=================================================================================================================
   "item_angel_heart"
   {
@@ -16,7 +16,8 @@
     //-------------------------------------------------------------------------------------------------------------
     "ItemCost"                                            "0"
     "ItemSellable"                                        "0"
-    "ItemIsNeutralPassiveDrop"                            "1"
+    "ItemIsNeutralPassiveDrop"                            "0"
+    "ItemIsNeutralActiveDrop"                             "1"
     "ItemPurchasable"                                     "0"
 
     "Model"                                               "models/props_gameplay/neutral_box.vmdl"
@@ -26,8 +27,8 @@
     "AbilityValues"
     {
       "bonus_all_stats"                                   "5"
-      "bonus_hp_regen"                                    "5"
-      "mana_cost_reduction_pct"                           "5"
+      "bonus_hp_regen"                                    "9"
+      "mana_cost_reduction_pct"                           "20"
     }
   }
 }

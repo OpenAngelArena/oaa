@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // Shadow Shaman: Mass Serpent Ward (OAA rework) 7.42
+  // Shadow Shaman: Mass Serpent Ward (OAA rework) 7.42a
   //=================================================================================================================
   "shadow_shaman_mass_serpent_ward_oaa"
   {
@@ -43,14 +43,14 @@
       {
         "value"                                           "10"
       }
-      "bonus_damage"                                      "0" // needed if you want to buff the wards with a talent/scepter/shard
       "bonus_attack_range" // needed if you want to buff the wards with a talent/scepter/shard
       {
+        "value"                                           "0"
         "special_bonus_unique_shadow_shaman_8"            "+160"
       }
       "duration"                                          "45.0"
       "spawn_radius"                                      "150"
-      "damage_tooltip" // not piercing in OAA
+      "ward_damage" // not piercing in OAA, intentionally different from vanilla
       {
         "value"                                           "30 75 120 210 300" // damage values need to be set in unit KVs because of Rubick and Morphling
         "CalculateSpellDamageTooltip"                     "0"
@@ -67,18 +67,19 @@
         "value"                                           "650" // needs to be set in unit KV
         "special_bonus_unique_shadow_shaman_8"            "+160"
       }
-      "hits_to_destroy_tooltip" // hits to destroy for heroes (ward_health / 2)
+      "hits_to_destroy_tooltip" // pip health
       {
         "value"                                           "2"
         "special_bonus_unique_shadow_shaman_1"            "+50%"
       }
-      "ward_health" // hits to destroy for creeps
+      "ward_health" // intentionally different from vanilla
       {
-        "value"                                           "2"
-        "special_bonus_unique_shadow_shaman_1"            "+1"
+        "value"                                           "8"
+        "special_bonus_unique_shadow_shaman_1"            "+50%"
       }
       "bonus_attack_targets"
       {
+        "value"                                           "0"
         "special_bonus_unique_shadow_shaman_4"            "+1"
       }
       "is_mega_ward"

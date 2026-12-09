@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // Zeus: Nimbus (OAA Rework) - scepter ability
+  // Zeus: Nimbus (OAA Rework) - scepter ability 7.42a
   //=================================================================================================================
   "zuus_cloud_oaa"
   {
@@ -51,9 +51,9 @@
         "value"                                           "0.35"
         "special_bonus_unique_zeus_3"                     "+0.5"
       }
-      "hits_to_kill_tooltip"                              "8"
-      "creep_hits_to_kill_tooltip"                        "16"
-      "cloud_bounty_tooltip"                              "125"
+      "hits_to_kill_tooltip"                              "8" // tooltip_fragile_pips
+      "cloud_actual_health"                               "32" // check npc_dota_zeus_cloud health
+      "cloud_bounty_tooltip"                              "125" // check npc_dota_zeus_cloud bounty
     }
   }
 }

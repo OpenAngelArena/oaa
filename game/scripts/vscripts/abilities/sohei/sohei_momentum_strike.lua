@@ -87,7 +87,9 @@ function sohei_momentum_strike:OnSpellStart()
 
       -- Hit the enemy with normal attack that cant miss
       if not caster:IsDisarmed() and not enemy:IsAttackImmune() then
+        local caster_debuff = caster:AddNewModifier(caster, self, "modifier_suppress_cleave_oaa", {})
         caster:PerformAttack(enemy, true, true, true, false, false, false, true)
+        caster_debuff:Destroy()
       end
     end
   end

@@ -15,7 +15,7 @@
     "AbilityUnitTargetType"                               "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
     "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
     "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
-    "SpellDispellableType"                                "SPELL_DISPELLABLE_YES"
+    "SpellDispellableType"                                "SPELL_DISPELLABLE_YES" // only debuffs
 
     "MaxLevel"                                            "6"
     "RequiredLevel"                                       "1"
@@ -63,7 +63,7 @@
         "value"                                           "60 90 120 150 180 210"
         "special_bonus_unique_sohei_9_oaa"                "+40"
       }
-      "push_pull_length"                                  "400" // higher than Momentum trigger_distance
+      "push_pull_length"                                  "400" // higher than Momentum trigger_distance; like Psychic Headband
       "push_pull_speed"                                   "1200"
       "stun_duration"
       {

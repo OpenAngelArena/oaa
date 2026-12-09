@@ -163,6 +163,10 @@ end
 
 function modifier_item_greater_guardian_greaves:GetModifierConstantManaRegen()
   local parent = self:GetParent()
+  -- Cheater
+  if parent:HasModifier("modifier_item_guardian_greaves") or parent:HasModifier("modifier_item_guardian_greaves_aura") then
+    return 0
+  end
   local hpPercent = (parent:GetHealth() / parent:GetMaxHealth()) * 100
   if hpPercent <= self.threshold then
     return self.mana_regen + self.mana_regen_bonus
@@ -172,6 +176,10 @@ end
 
 function modifier_item_greater_guardian_greaves:GetModifierConstantHealthRegen()
   local parent = self:GetParent()
+  -- Cheater
+  if parent:HasModifier("modifier_item_guardian_greaves") or parent:HasModifier("modifier_item_guardian_greaves_aura") then
+    return 0
+  end
   local hpPercent = (parent:GetHealth() / parent:GetMaxHealth()) * 100
   if hpPercent <= self.threshold then
     return self.hp_regen + self.hp_regen_bonus
@@ -230,6 +238,11 @@ function modifier_item_greater_guardian_greaves_aura:DeclareFunctions()
 end
 
 function modifier_item_greater_guardian_greaves_aura:GetModifierConstantHealthRegen()
+  local parent = self:GetParent()
+  -- Cheater
+  if parent:HasModifier("modifier_item_guardian_greaves_aura") then
+    return 0
+  end
   return self.hp_regen
 end
 
@@ -238,5 +251,10 @@ function modifier_item_greater_guardian_greaves_aura:GetModifierPhysicalArmorBon
 end
 
 function modifier_item_greater_guardian_greaves_aura:GetModifierConstantManaRegen()
+  local parent = self:GetParent()
+  -- Cheater
+  if parent:HasModifier("modifier_item_guardian_greaves_aura") then
+    return 0
+  end
   return self.mana_regen
 end

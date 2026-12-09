@@ -190,7 +190,8 @@ end
 modifier_item_vladmirs_grimoire_aura_effect = class({})
 
 function modifier_item_vladmirs_grimoire_aura_effect:IsHidden()
-  return self:GetParent():HasModifier("modifier_item_vladmir_aura")
+  local parent = self:GetParent()
+  return parent:HasModifier("modifier_item_vladmir_aura") or parent:HasModifier("modifier_item_ristuls_devotion_aura")
 end
 
 function modifier_item_vladmirs_grimoire_aura_effect:IsDebuff()
@@ -219,7 +220,8 @@ function modifier_item_vladmirs_grimoire_aura_effect:GetModifierPhysicalArmorBon
     return 0
   end
   local parent = self:GetParent()
-  if parent:HasModifier("modifier_item_vladmir_aura") then
+  -- Cheater
+  if parent:HasModifier("modifier_item_vladmir_aura") or parent:HasModifier("modifier_item_ristuls_devotion_aura") or parent:HasModifier("modifier_item_buckler_effect") then
     return 0
   end
   return ability:GetSpecialValueFor("armor_aura")
@@ -231,7 +233,8 @@ function modifier_item_vladmirs_grimoire_aura_effect:GetModifierConstantManaRege
     return 0
   end
   local parent = self:GetParent()
-  if parent:HasModifier("modifier_item_vladmir_aura") then
+  -- Cheater
+  if parent:HasModifier("modifier_item_vladmir_aura") or parent:HasModifier("modifier_item_ristuls_devotion_aura") then
     return 0
   end
   return ability:GetSpecialValueFor("mana_regen_aura")
@@ -243,7 +246,8 @@ function modifier_item_vladmirs_grimoire_aura_effect:GetModifierBaseDamageOutgoi
     return 0
   end
   local parent = self:GetParent()
-  if parent:HasModifier("modifier_item_vladmir_aura") then
+  -- Cheater
+  if parent:HasModifier("modifier_item_vladmir_aura") or parent:HasModifier("modifier_item_ristuls_devotion_aura") then
     return 0
   end
   return ability:GetSpecialValueFor("damage_aura")

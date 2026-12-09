@@ -29,13 +29,13 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_strength"                                    "20 25 35 50 70" //OAA
-      "bonus_intellect"                                   "20 25 35 50 70" //OAA
+      "bonus_strength"                                    "20 25 35 50 70" //OAA, intentionally buffed
+      "bonus_intellect"                                   "20 25 35 50 70" //OAA, intentionally buffed
       "slow_resistance"                                   "25 27 29 31 33" // Sange (25);
       "mana_regen_multiplier"                             "25 35 45 55 65" // Kaya (20);
       "spell_amp"                                         "10 14 18 22 26" // Kaya (6);
-      "hp_regen_amp"                                      "20 22 24 26 28"
-      "manacost_reduction"                                "20 22 24 26 28" //OAA
+      "hp_regen_amp"                                      "20 22 24 26 28" // Sange (16);
+      "manacost_reduction"                                "20 22 24 26 28" //OAA, intentionally nerfed
     }
   }
 }

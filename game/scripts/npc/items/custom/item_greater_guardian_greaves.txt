@@ -67,21 +67,21 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_movement"                                    "55 60 65 70"
+      "bonus_movement"                                    "60 65 70 75"
       "bonus_armor"                                       "6 7 8 9"
       "bonus_mana"                                        "250 400 600 850"
       "mana_regen"                                        "1.25 1.75 2.5 3.5"
-      "aura_health_regen"                                 "5.5 8.5 11.5 14.5"
-      "aura_armor"                                        "3 5 8 12"
-      "aura_mana_regen"                                   "1.75 2.25 3 4"
+      "aura_health_regen"                                 "5.5 8.5 11.5 14.5" // Guardian Aura
+      "aura_armor"                                        "2 4 7 11" // Guardian Aura
+      "aura_mana_regen"                                   "1.75 2.25 3 4" // Guardian Aura
       "aura_radius"
       {
-        "value"                                           "1200"
+        "value"                                           "1200" // Guardian Aura
         "affected_by_aoe_increase"                        "1"
       }
-      "low_hp_health_regen_bonus"                         "12 15 18 21"
-      "low_hp_mana_regen_bonus"                           "3.5"
-      "low_hp_armor_bonus"                                "5"
+      "low_hp_health_regen_bonus"                         "12 15 18 21" // Guardian Sustain
+      "low_hp_mana_regen_bonus"                           "3.5" // Guardian Sustain
+      "low_hp_armor_bonus"                                "4" // Guardian Sustain
       "hp_threshold"                                      "25"
       "replenish_health"                                  "425 575 775 1025"
       "replenish_mana"                                    "300 425 575 750"

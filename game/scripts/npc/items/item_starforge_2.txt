@@ -70,8 +70,8 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_strength"                                    "24 29 34 39 44"
-      "bonus_agility"                                     "24 29 34 39 44"
+      "bonus_strength"                                    "21 26 31 36 41"
+      "bonus_agility"                                     "21 26 31 36 41"
       "bonus_intellect"                                   "35 40 45 50 55"
       "spell_amp"                                         "10 14 18 22 26"
       "mana_regen_multiplier"                             "20 30 40 50 60"
@@ -89,13 +89,13 @@
       }
       "max_duration"                                      "2"
       "impact_damage_units"                               "150 250 400 600 850"
-      "impact_damage_units_pct_health"                    "15.0"
+      "impact_damage_units_pct_health"                    "12"
       "building_damage_pct"                               "75"
       "enemy_particles_visible"                           "0"
 
       "passive_debuff_duration"                           "3.0"
       "slow_pct"                                          "15 20 25 30 35"
-      "burn_per_second"                                   "60 150 240 330 420"
+      "burn_per_second"                                   "60 90 150 240 360"
       "passive_burn_interval"                             "1.0"
     }
   }
