@@ -1,16 +1,12 @@
 
 modifier_ward_invisibility = class(ModifierBaseClass)
-modifier_ward_invisibility_enemy = class(ModifierBaseClass)
-
-function modifier_ward_invisibility_enemy:IsHidden()
-  return true
-end
 
 function modifier_ward_invisibility:OnCreated(keys)
   self.isInvis = true
   self.id = DoUniqueString("ward_")
   self.isFindable = not keys.invisible
 end
+
 function modifier_ward_invisibility:OnRefresh(keys)
   self.isInvis = true
   self.id = DoUniqueString("ward_")
@@ -73,4 +69,79 @@ function modifier_ward_invisibility:GetAuraEntityReject(entity)
   })
 
   return false
+end
+
+function modifier_ward_invisibility:DeclareFunctions()
+  return {
+    MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PHYSICAL,
+    MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_MAGICAL,
+    MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PURE,
+    MODIFIER_PROPERTY_HEALTHBAR_PIPS,
+    MODIFIER_EVENT_ON_ATTACK_LANDED,
+  }
+end
+
+function modifier_ward_invisibility:GetAbsoluteNoDamagePhysical()
+  return 1
+end
+
+function modifier_ward_invisibility:GetAbsoluteNoDamageMagical()
+  return 1
+end
+
+function modifier_ward_invisibility:GetAbsoluteNoDamagePure()
+  return 1
+end
+
+function modifier_ward_invisibility:GetModifierHealthBarPips()
+  return 1
+end
+
+if IsServer() then
+  function modifier_ward_invisibility:OnAttackLanded(event)
+    local parent = self:GetParent()
+    local attacker = event.attacker
+    local target = event.target
+
+    -- Check if attacker exists
+    if not attacker or attacker:IsNull() then
+      return
+    end
+
+    -- Check if attacked unit exists
+    if not target or target:IsNull() then
+      return
+    end
+
+    -- Check if attacked unit is the parent
+    if target ~= parent then
+      return
+    end
+
+    local ward_hp = parent:GetMaxHealth()
+    local ward_pips = 1
+    local damage_dealt = math.ceil(ward_hp/ward_pips)
+    if not attacker:IsRealHero() then
+      damage_dealt = math.floor(damage_dealt / 4)
+    end
+
+    -- To prevent dead staying in memory (preventing SetHealth(0) or SetHealth(-value) )
+    if parent:GetHealth() - damage_dealt <= 0 then
+      if attacker:GetTeamNumber() == DOTA_TEAM_NEUTRALS then
+        parent:ForceKillOAA(false)
+      else
+        parent:Kill(ability, attacker)
+      end
+    else
+      parent:SetHealth(parent:GetHealth() - damage_dealt)
+    end
+  end
+end
+
+---------------------------------------------------------------------------------------------------
+
+modifier_ward_invisibility_enemy = class(ModifierBaseClass)
+
+function modifier_ward_invisibility_enemy:IsHidden()
+  return true
 end

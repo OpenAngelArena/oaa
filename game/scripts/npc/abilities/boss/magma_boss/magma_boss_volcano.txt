@@ -48,7 +48,7 @@
       "magma_damage_per_second"                           "240" // magical
       "magma_damage_interval"                             "0.25"
       "totem_health"                                      "36" // 6 damage from heroes, 1 damage from non-heroes
-      "totem_hero_attacks_to_destroy"                     "6" // totem_health should be divideable with totem_hero_attacks_to_destroy
+      "totem_hero_attacks_to_destroy"                     "6" // totem_health should be divideable with totem_hero_attacks_to_destroy; pip health
       "totem_model_scale"                                 "0.8"
       "totem_duration_max"                                "30" // max volcano duration in seconds
     }
