@@ -1,0 +1,63 @@
+"DOTAAbilities"
+{
+  //=================================================================================================================
+  // BEX: Howling Mass - Engorge
+  //=================================================================================================================
+  "bex_engorge"
+  {
+    // General
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityBehavior"                                     "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES"
+    "AbilityType"                                         "ABILITY_TYPE_ULTIMATE"
+    "AbilityUnitTargetTeam"                               "DOTA_UNIT_TARGET_TEAM_ENEMY"
+    "AbilityUnitTargetType"                               "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+    "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
+    "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
+    "SpellDispellableType"                                "SPELL_DISPELLABLE_NO"
+    "FightRecapLevel"                                     "2"
+    "TooltipSummaryProperties"                            "engorge_duration;radius;engorge_damage;engorge_madness"
+
+    "MaxLevel"                                            "5"
+
+    // Stats
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityCastPoint"                                    "0.3"
+    "AbilityManaCost"                                     "100"
+    "AbilityCooldown"                                     "13 9 5 4 3" // needs balance review (vanilla step would go negative)
+
+    // Special
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityValues"
+    {
+      "radius"
+      {
+        "value"                                           "350"
+        "affected_by_aoe_increase"                        "1"
+      }
+      "engorge_duration"                                  "2.0"
+      "engorge_damage"
+      {
+        "value"                                           "150 225 300 450 600"
+        "DamageTypeTooltip"                               "DAMAGE_TYPE_MAGICAL"
+      }
+      "engorge_madness"                                   "25"
+      "knockback_reduction"
+      {
+        "value"                                           "40"
+        "display_type"                                    "kBuffPercentage"
+      }
+      "knockback_enemy_angle_variance"                    "60"
+      "knockback_enemy_duration"                          "0.5"
+      "knockback_enemy_distance"                          "250"
+      "knockback_enemy_height"                            "300"
+      "knockback_magnitude_variance"                      "0.6"
+      "modelscale"                                        "30"
+      "break_distance"                                    "425"
+      "shield_per_hero"
+      {
+        "value"                                           "0"
+        "special_bonus_unique_bex_engorge_shield_per_hero" "350"
+      }
+    }
+  }
+}

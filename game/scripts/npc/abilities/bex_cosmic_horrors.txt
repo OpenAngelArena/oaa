@@ -1,0 +1,130 @@
+"DOTAAbilities"
+{
+  //=================================================================================================================
+  // BEX: Cosmic Horrors
+  //=================================================================================================================
+  "bex_cosmic_horrors"
+  {
+    // General
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityBehavior"                                     "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+    "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
+    "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
+    "SpellDispellableType"                                "SPELL_DISPELLABLE_YES"
+    "FightRecapLevel"                                     "1"
+    "TooltipSummaryProperties"                            "impact_damage;root_duration;horror_health;horror_damage_tooltip;madness_on_hit"
+
+    "MaxLevel"                                            "6"
+    "RequiredLevel"                                       "1"
+    "LevelsBetweenUpgrades"                               "2"
+
+    // Casting
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityCastRange"                                    "900"
+    "AbilityCastPoint"                                    "0.3"
+
+    // Cost
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityManaCost"                                     "90 110 130 150 170 190"
+
+    // Special
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityValues"
+    {
+      "AbilityCooldown"
+      {
+        "value"                                           "16"
+        "special_bonus_unique_bex_cosmic_horrors_cooldown" "-2"
+      }
+      "projectile_width"                                  "0"
+      "min_range"                                         "200"
+      "projectile_travel_time"                            "0.75"
+      "secondary_projectile_time_min"                     "0.3"
+      "secondary_projectile_time_max"                     "0.7"
+      "horror_split_range_min"                            "150"
+      "horror_split_range_max"                            "250"
+      "horror_eject_range_min"                            "250"
+      "horror_eject_range_max"                            "400"
+      "horror_overshoot_range"                            "150"
+      "projectile_vision"                                 "400"
+      "impact_radius"
+      {
+        "value"                                           "275"
+        "affected_by_aoe_increase"                        "1"
+      }
+      "impact_damage"                                     "50 75 100 125 250 375"
+      "impact_madness"                                    "8"
+      "root_duration"                                     "1.0 1.5 2.0 2.5 2.7 2.9"
+      "horrors_per_hero"
+      {
+        "value"                                           "1"
+        "special_bonus_unique_bex_cosmic_horrors_horrors_per_hero" "+1"
+      }
+      "horror_split_on_death"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "+1"
+      }
+      "horror_health"
+      {
+        "value"                                           "110 160 210 260 520 780"
+        "special_bonus_unique_bex_cosmic_horrors_health"  "+175"
+      }
+      "horror_lesser_health_percent"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "+50"
+      }
+      "horror_resistance_share_percent"                   "50"
+      "horror_damage_tooltip" // (horror_damage_min + horror_damage_max) / 2
+      {
+        "value"                                           "18 24 30 36 72 108"
+        "special_bonus_unique_bex_horror_damage"          "+20"
+        "DamageTypeTooltip"                               "DAMAGE_TYPE_MAGICAL"
+      }
+      "horror_damage_min"
+      {
+        "value"                                           "16 22 28 34 68 102"
+        "special_bonus_unique_bex_horror_damage"          "+20"
+      }
+      "horror_damage_max"
+      {
+        "value"                                           "20 26 32 38 76 114"
+        "special_bonus_unique_bex_horror_damage"          "+20"
+      }
+      "horror_lesser_damage_percent"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "+50"
+      }
+      "horror_xp_bounty"                                  "5"
+      "horror_gold_bounty_min"                            "8"
+      "horror_gold_bounty_max"                            "10"
+      "horror_lesser_bounty_percent"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "+50"
+      }
+      "horror_speed"
+      {
+        "value"                                           "350 360 370 380 390 400"
+        "special_bonus_unique_bex_horror_haste"           "+100"
+      }
+      "horror_attack_speed"
+      {
+        "value"                                           "0"
+        "special_bonus_unique_bex_horror_haste"           "+100"
+      }
+      "horror_lifetime"
+      {
+        "value"                                           "14"
+        "special_bonus_unique_bex_horror_lifetime"        "+5"
+        "special_bonus_shard"                             "+5"
+      }
+      "horror_search_radius"                              "2000"
+      "madness_on_hit"                                    "4"
+      "horror_lesser_madness_on_hit"                      "2"
+      "building_damage_multiplier"                        "25"
+    }
+  }
+}
