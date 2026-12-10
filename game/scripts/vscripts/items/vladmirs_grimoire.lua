@@ -332,7 +332,8 @@ if IsServer() then
     end
 
     -- Buildings and wards can't lifesteal and spell lifesteal
-    if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+    -- Visage Familiars are ward-type units (IsOther) but they can lifesteal
+    if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or (attacker:IsOther() and not attacker:IsConsideredHero()) then
       return
     end
 
