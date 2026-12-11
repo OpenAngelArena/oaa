@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
   //=================================================================================================================
-  // BEX: Cosmic Horrors
+  // BEX: Cosmic Horrors (Q)
   //=================================================================================================================
   "bex_cosmic_horrors"
   {
@@ -11,8 +11,6 @@
     "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
     "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
     "SpellDispellableType"                                "SPELL_DISPELLABLE_YES"
-    "FightRecapLevel"                                     "1"
-    "TooltipSummaryProperties"                            "impact_damage;root_duration;horror_health;horror_damage_tooltip;madness_on_hit"
 
     "MaxLevel"                                            "6"
     "RequiredLevel"                                       "1"

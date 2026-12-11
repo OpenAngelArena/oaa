@@ -26,11 +26,11 @@
       }
       "madness_recovery_delay"                            "6.0"
       "madness_recovery_rate"                             "20.0"
-      "madness_on_hit" //OAA, intentionally nerfed hero_levelup
+      "madness_on_hit" //OAA, intentionally nerfed levelup_interval
       {
         "value"                                           "5"
-        "hero_levelup"                                    "+0.6"
-        "levelup_interval"                                "3"
+        "hero_levelup"                                    "+1"
+        "levelup_interval"                                "6"
       }
       "victim_madness_on_hit"                             "10"
       "force_attack_buffer"                               "200"
@@ -44,7 +44,7 @@
       "bonus_magic_damage" //OAA, intentionally nerfed hero_levelup
       {
         "value"                                           "20"
-        "hero_levelup"                                    "+5"
+        "hero_levelup"                                    "+4"
         "levelup_interval"                                "1"
       }
       "movement_speed_pct"
