@@ -58,12 +58,12 @@ if IsServer() then
       return
     end
 
-    -- Check if entity is an item, rune or something weird
+    -- Check if damaged entity is an item, rune or something weird
     if damaged_unit.GetUnitName == nil then
       return
     end
 
-    -- Don't affect buildings, wards and invulnerable units.
+    -- Spell lifesteal should not work against buildings, wards and invulnerable units.
     if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
       return
     end
@@ -107,6 +107,7 @@ if IsServer() then
     local inflictor = event.inflictor
     local flags = event.damage_flags
     local dmg_type = event.damage_type
+    local damage = event.damage
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -128,18 +129,34 @@ if IsServer() then
       return
     end
 
-    -- Check if entity is an item, rune or something weird
+    -- Check if damaged entity is an item, rune or something weird
     if damaged_unit.GetUnitName == nil then
       return
     end
 
-    -- Don't affect buildings, wards and invulnerable units.
+    -- Spell lifesteal should not work against buildings, wards and invulnerable units.
     if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
       return
     end
 
+    -- Spell lifesteal should not work while dead
+    if not attacker:IsAlive() then
+      return
+    end
+
+    -- Check damage if 0 or negative
+    if damage <= 0 then
+      return
+    end
+
     -- If there is no inflictor, damage is not dealt by a spell or item
+    -- reminder: some attacks have inflictor (e.g. Familiars have inflictor)
     if not inflictor or inflictor:IsNull() then
+      return
+    end
+
+    -- Ignore damage with HP removal flag
+    if bit.band(flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
       return
     end
 
@@ -186,18 +203,6 @@ if IsServer() then
       -- end
     -- end
 
-    -- Don't heal while dead
-    if not attacker:IsAlive() then
-      return
-    end
-
-    local damage = event.damage
-
-    -- Check damage if 0 or negative
-    if damage <= 0 then
-      return
-    end
-
     self:ActualSpellLifesteal(attacker, damaged_unit, damage)
   end
 end
@@ -240,11 +245,9 @@ function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(attacker, damage
   nCreepHeal = nCreepHeal / n
 
   -- Calculate the spell lifesteal (heal) amount
-  local heal_amount = 0
-  if damaged_unit:IsRealHero() or damaged_unit:IsStrongIllusionOAA() then
-    heal_amount = damage * nHeroHeal / 100
-  else
-    -- Illusions are treated as creeps too
+  local heal_amount = damage * nHeroHeal / 100
+  -- Reduce spell lifesteal against creeps and illusions
+  if (damaged_unit:IsIllusion() and not damaged_unit:IsStrongIllusionOAA()) or (damaged_unit:IsCreep() and not damaged_unit:IsOAABoss() and not damaged_unit:IsCreepHero()) then
     heal_amount = damage * nCreepHeal / 100
   end
 

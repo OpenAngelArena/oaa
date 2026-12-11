@@ -349,11 +349,11 @@ if IsServer() then
   function modifier_monkey_king_jingu_mastery_oaa_buff:OnTakeDamage(event)
     local parent = self:GetParent()
     local ability = self:GetAbility()
-    local lifesteal_percent = self.lifesteal
 
     local attacker = event.attacker
     local damaged_unit = event.unit
     local damage = event.damage
+    local dmg_flags = event.damage_flags
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -370,53 +370,46 @@ if IsServer() then
       return
     end
 
-    -- Don't heal while dead
-    if not parent:IsAlive() then
+    -- Ignore self damage - this is a part of UnitFilter used later
+    --if damaged_unit == attacker then
+      --return
+    --end
+
+    -- Check if damaged entity is an item, rune or something weird
+    if damaged_unit.GetUnitName == nil then
       return
     end
 
-    -- Check if damage and lifesteal are > 0
-    if damage <= 0 or lifesteal_percent <= 0 then
+    -- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
+
+    -- Lifesteal should not work against buildings, wards and invulnerable units - this is a part of UnitFilter used later
+    --if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
+      --return
+    --end
+
+    -- Lifesteal should not work while dead
+    if not attacker:IsAlive() then
       return
     end
 
-    -- Normal lifesteal should not work for spells and spell damage attacks
-    if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK or event.damage_type ~= DAMAGE_TYPE_PHYSICAL then
+    -- Check damage if 0 or negative
+    if damage <= 0 then
       return
     end
-
-    if parent:HasModifier("modifier_wukongs_command_oaa_no_lifesteal") then
-      return
-    end
-
-    local parentTeam = parent:GetTeamNumber()
 
     local ufResult = UnitFilter(
       damaged_unit,
       DOTA_UNIT_TARGET_TEAM_ENEMY,
       bit.bor(DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_HERO),
       bit.bor(DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, DOTA_UNIT_TARGET_FLAG_DEAD),
-      parentTeam
+      parent:GetTeamNumber()
     )
 
-    -- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
-    if damaged_unit:IsIllusion() then
-      lifesteal_percent = lifesteal_percent / 2
-    end
-
-    -- Reduce lifesteal against creeps by 40%
-    if damaged_unit:IsCreep() and not damaged_unit:IsOAABoss() and not damaged_unit:IsCreepHero() then
-      lifesteal_percent = lifesteal_percent * 0.6
-    end
-
-    if ufResult == UF_SUCCESS then
-      local health_restore  = damage * lifesteal_percent * 0.01
-
-      -- Apply Lifesteal
-      parent:HealWithParams(health_restore, ability, true, true, parent, false)
-
-      local part = ParticleManager:CreateParticle( "particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN, parent )
-      ParticleManager:ReleaseParticleIndex( part )
+    if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+      NormalLifestealOAA(attacker, event.damage_type, dmg_flags, ability, self.lifesteal, damaged_unit, damage, 40)
     end
   end
 end

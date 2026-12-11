@@ -163,11 +163,6 @@ function modifier_boss_spooky_ghost_siphon_debuff:OnIntervalThink()
   local max_hp_pct = ability:GetSpecialValueFor("max_hp_dmg")
   local heal_pct = ability:GetSpecialValueFor("lifesteal_pct")
 
-  -- Reduce heal percent percent against illusions and creeps - same rule as spell lifesteal
-  if parent:IsIllusion() or (parent:IsCreep() and not parent:IsCreepHero()) then
-    heal_pct = heal_pct / 5
-  end
-
   local damage_table = {
     attacker = caster,
     victim = parent,
@@ -178,11 +173,10 @@ function modifier_boss_spooky_ghost_siphon_debuff:OnIntervalThink()
 
   -- Apply damage to the parent
   local damage_dealt = ApplyDamage(damage_table)
-  -- Calculate heal amount
-  local heal_amount = damage_dealt * heal_pct * 0.01
-  -- Heal the caster
-  --caster:Heal(heal_amount, ability)
-  caster:HealWithParams(heal_amount, ability, false, true, caster, false)
+
+  -- Heal the caster - same as spell lifesteal
+  -- hardcoded dmg type and dmg flags on purpose so it always works
+  SpellLifestealOAA(caster, DAMAGE_TYPE_MAGICAL, DOTA_DAMAGE_FLAG_IGNORES_MAGIC_ARMOR, ability, heal_pct, parent, damage_dealt, 80)
 end
 
 function modifier_boss_spooky_ghost_siphon_debuff:OnDestroy()

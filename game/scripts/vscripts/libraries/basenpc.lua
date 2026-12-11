@@ -762,6 +762,118 @@ if IsServer() then
     --   neutral_item:OnEquip()
     -- end
   end
+
+  -- Lifesteal for physical attacks, doesn't work for non-physical dmg
+  function NormalLifestealOAA(attacker, dmg_type, dmg_flags, ability, lifesteal_percent, victim, damage, creep_penalty)
+    -- Check for Monkey King ult procs
+    if attacker:HasModifier("modifier_wukongs_command_oaa_no_lifesteal") then
+      return
+    end
+
+    -- Ignore magical and pure dmg
+    if dmg_type ~= DAMAGE_TYPE_PHYSICAL then
+      return
+    end
+
+    -- Ignore damage that has the no-reflect flag
+    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
+      return
+    end
+
+    -- Ignore damage with HP removal flag
+    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
+      return
+    end
+
+    -- Change lifesteal locally only
+    local lifesteal = lifesteal_percent
+
+    -- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
+    if victim:IsIllusion() and not victim:IsStrongIllusionOAA() then
+      lifesteal = lifesteal / 2
+    end
+
+    -- Reduce lifesteal against creeps by creep_penalty
+    if creep_penalty and victim:IsCreep() and not victim:IsOAABoss() and not victim:IsCreepHero() then
+      lifesteal = lifesteal * (100 - creep_penalty) * 0.01
+    end
+
+    local health_restore = damage * lifesteal * 0.01
+
+    -- Apply lifesteal
+    attacker:HealWithParams(health_restore, ability, true, true, attacker, false)
+
+    -- Lifesteal particle
+    local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+    ParticleManager:ReleaseParticleIndex(particle)
+  end
+
+  -- Spell lifesteal and lifesteal for magical attacks, doesn't work for pure dmg unless the attacker fulfills a condition
+  function SpellLifestealOAA(attacker, dmg_type, dmg_flags, ability, spell_lifesteal_percent, victim, damage, creep_penalty)
+    -- Ignore damage with HP removal flag
+    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
+      return
+    end
+
+    local succubus = attacker:FindAbilityByName("queenofpain_succubus")
+    local isSuccubus = succubus and succubus:GetLevel() > 0
+    local spellLifestealReflected = false
+    if isSuccubus then
+      spellLifestealReflected = succubus:GetSpecialValueFor("lifesteal_reflected") == 1
+    end
+
+    -- Ignore pure damage
+    if dmg_type == DAMAGE_TYPE_PURE then
+      if not isSuccubus then
+        return
+      end
+    end
+
+    -- Ignore damage that has the no-reflect flag
+    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
+      -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
+      if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
+        return
+      end
+      if not spellLifestealReflected then
+        return
+      end
+    end
+
+    -- Ignore damage that has the no-spell-lifesteal flag
+    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) > 0 then
+      -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
+      if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
+        return
+      end
+      if not spellLifestealReflected then
+        return
+      end
+    end
+
+    -- Ignore damage with no-spell-amplification flag
+    -- if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION) > 0 then
+      -- return
+    -- end
+
+    -- Change spell lifesteal locally only
+    local spell_lifesteal = spell_lifesteal_percent
+
+    -- Reduce spell lifesteal against creeps and illusions by creep_penalty
+    if creep_penalty and ((victim:IsIllusion() and not victim:IsStrongIllusionOAA()) or (victim:IsCreep() and not victim:IsOAABoss() and not victim:IsCreepHero())) then
+      spell_lifesteal = spell_lifesteal * (100 - creep_penalty) * 0.01
+    end
+
+    local health_restore = damage * spell_lifesteal * 0.01
+
+    -- Apply spell lifesteal
+    attacker:HealWithParams(health_restore, ability, false, true, attacker, true)
+
+    -- Spell lifesteal particle
+    local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+    ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
+    ParticleManager:ReleaseParticleIndex(particle)
+  end
 end
 
 -- On Server:
