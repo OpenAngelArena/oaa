@@ -245,6 +245,10 @@ if IsServer() then
     local undispellable_ability_debuffs = {
       "modifier_antimage_empowered_mana_break_debuff",              -- Anti-Mage scepter debuff
       "modifier_axe_berserkers_call",                               -- taunt
+      "modifier_bex_eldritch_grasp_latch",                          -- Eldritch Grasp tentacles on enemies (slow, damage, pull)
+      "modifier_bex_howling_mass_victim",                           -- Engorge: out of world and invulnerable inside Bex
+      "modifier_bex_madness_debuff",                                -- Madness: forced attacks on allies (taunt)
+      "modifier_bex_madness_tracker",                               -- Madness stacks
       "modifier_bloodseeker_rupture",
       "modifier_dazzle_innate_weave_armor_counter",                 -- same modifier used as a buff and debuff
       "modifier_dazzle_poison_touch",                               -- Poison Touch becomes undispellable with the talent
@@ -377,6 +381,8 @@ if IsServer() then
     local undispellable_ability_buffs = {
       "modifier_alchemist_berserk_potion",
       "modifier_axe_berserkers_call_armor",
+      "modifier_bex_eldritch_grasp",                                -- Eldritch Grasp tentacles on the allied unit
+      "modifier_bex_howling_mass",                                  -- Howling Mass form and barrier
       "modifier_bounty_hunter_wind_walk",
       "modifier_broodmother_insatiable_hunger",
       "modifier_centaur_stampede",

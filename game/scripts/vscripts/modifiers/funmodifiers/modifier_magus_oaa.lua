@@ -38,6 +38,7 @@ function modifier_magus_oaa:OnCreated()
     alchemist_unstable_concoction = 1,                   -- self grief
     arc_warden_tempest_double = 1,                       -- multiple Tempest Doubles and lag
     bane_nightmare_end = 1,                              -- self grief
+    bex_shriek_stop = 1,                                 -- self grief
     brewmaster_primal_split = 1,                         -- invulnerability
     centaur_mount = 1,                                   -- self grief
     chaos_knight_phantasm = 1,                           -- invulnerability and lag
