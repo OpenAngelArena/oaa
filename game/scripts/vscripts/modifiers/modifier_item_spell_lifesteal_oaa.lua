@@ -236,13 +236,13 @@ function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(attacker, damage
   end
 
   -- Most optimal fix for spell lifesteal stacking from sources that are effectively the same
-  local n = self:NumberOfSameItemInstances()
-  if n == 0 then
+  --local n = self:NumberOfSameItemInstances()
+  --if n == 0 then
     -- Prevent division by 0
-    return 0
-  end
-  nHeroHeal = nHeroHeal / n
-  nCreepHeal = nCreepHeal / n
+    --return 0
+  --end
+  --nHeroHeal = nHeroHeal / n
+  --nCreepHeal = nCreepHeal / n
 
   -- Calculate the spell lifesteal (heal) amount
   local heal_amount = damage * nHeroHeal / 100
