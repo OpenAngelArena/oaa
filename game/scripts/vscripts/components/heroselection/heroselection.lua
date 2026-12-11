@@ -718,7 +718,9 @@ function HeroSelection:ChooseBans ()
           end
         end
 
-        if not banned then
+        local bex = hero_name == "npc_dota_hero_bex" -- new hero: never auto-banned in Random Draft for release week (like Kez in #3743)
+
+        if not banned and not bex then
           table.insert(rankedpickorder.bans, hero_name)
           i = i + 1
         end

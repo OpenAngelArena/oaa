@@ -1,0 +1,97 @@
+"DOTAAbilities"
+{
+  //=================================================================================================================
+  // BEX: Howling Mass (R - Ultimate)
+  //=================================================================================================================
+  "bex_howling_mass"
+  {
+    // General
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityType"                                         "ABILITY_TYPE_ULTIMATE"
+    "AbilityBehavior"                                     "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+    "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
+    "SpellDispellableType"                                "SPELL_DISPELLABLE_NO"
+
+    "MaxLevel"                                            "5"
+    "RequiredLevel"                                       "6"
+    "LevelsBetweenUpgrades"                               "6"
+
+    // Cost
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityManaCost"                                     "200 275 350 425 500"
+
+    // Casting
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityCastPoint"                                    "1.0"
+
+    // Special
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityValues"
+    {
+      "AbilityCooldown"
+      {
+        "value"                                           "110 100 90 85 80"
+        "special_bonus_unique_bex_howling_mass_cooldown"  "-15"
+      }
+      "transform_duration"                                "0.5"
+      "duration"
+      {
+        "value"                                           "12 13 14 15 16"
+        "special_bonus_unique_bex_howling_mass_duration"  "+3"
+      }
+      "shield_base"
+      {
+        "value"                                           "600 1200 1800 2400 3000"
+        "special_bonus_unique_bex_howling_mass_shield_base"  "+550"
+      }
+      "status_resistance"
+      {
+        "value"                                           "0"
+        "special_bonus_unique_bex_howling_mass_status_resistance"  "+20"
+      }
+      "slow_resistance"                                   "100"
+      "max_velocity"                                      "550.0"
+      "constant_movement_force"                           "500"
+      "tentacle_cooldown"                                 "0.3"
+      "tentacle_min_distance"                             "300.0"
+      "tentacle_max_distance"                             "800.0"
+      "tentacle_duration"                                 "3.0"
+      "tentacle_pull_delay"                               "0.2"
+      "tentacle_strength_ramp_time"                       "0.4"
+      "tentacle_spring_k"                                 "5.0"
+      "tentacle_initial_rest_length_mult"                 "0.25"
+      "resistance_coefficient"                            "0.0100"
+      "resistance_coefficient_while_engorging"            "0.0800"
+      "resistance_power"                                  "2.0"
+      "mass_while_engorging"                              "8.0"
+      "break_distance"                                    "425"
+      "horror_release_interval"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "0.05"
+      }
+      "horror_release_threshold"
+      {
+        "value"                                           "0"
+        "special_bonus_shard"                             "300"
+      }
+      "knockback_self_duration"                           "0.3"
+      "knockback_self_distance"                           "200"
+      "knockback_self_height"                             "0"
+      "damage_tick_rate"                                  "0.25"
+      "damage_per_second"                                 "100 140 180 260 340"
+      "damage_radius"
+      {
+        "value"                                           "250"
+        "affected_by_aoe_increase"                        "1"
+      }
+      "madness_per_second"                                "18 19 20 21 22" //OAA, intentionally nerfed
+      "tree_destroy_radius"                               "250"
+      "permanent_radial_shriek"
+      {
+        "value"                                           "0"
+      }
+      "model_scale_animate_time"                          "0.2"
+    }
+  }
+}

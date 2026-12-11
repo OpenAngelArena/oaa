@@ -1,0 +1,85 @@
+"DOTAAbilities"
+{
+  //=================================================================================================================
+  // BEX: Shriek (E)
+  //=================================================================================================================
+  "bex_shriek"
+  {
+    // General
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityBehavior"                                     "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+    "AbilityUnitTargetTeam"                               "DOTA_UNIT_TARGET_TEAM_ENEMY"
+    "AbilityUnitTargetType"                               "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+    "AbilityUnitDamageType"                               "DAMAGE_TYPE_MAGICAL"
+    "SpellImmunityType"                                   "SPELL_IMMUNITY_ENEMIES_NO"
+
+    "MaxLevel"                                            "6"
+    "RequiredLevel"                                       "1"
+    "LevelsBetweenUpgrades"                               "2"
+
+    // Casting
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityCastRange"                                    "1100"
+    "AbilityCastPoint"                                    "0.3"
+
+    // Time
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityDuration"                                     "4.0"
+    "AbilityChannelTime"                                  "4.0"
+
+    // Cost
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityManaCost"                                     "100 110 120 130 140 150"
+
+    // Special
+    //-------------------------------------------------------------------------------------------------------------
+    "AbilityValues"
+    {
+      "AbilityCooldown"
+      {
+        "value"                                           "21 18 15 12 11 10"
+      }
+      "projectile_count"                                  "20"
+      "projectile_speed"                                  "1500"
+      "projectile_width_start"
+      {
+        "value"                                           "80"
+      }
+      "projectile_width_end"
+      {
+        "value"                                           "300"
+        "affected_by_aoe_increase"                        "1"
+      }
+      "damage"
+      {
+        "value"                                           "10 20 30 40 80 120"
+        "special_bonus_unique_bex_shriek_damage"          "+8"
+      }
+      "damage_per_second_tooltip"                         "50 100 150 200 400 600" // damage x 5
+      "madness"
+      {
+        "value"                                           "4.0"
+      }
+      "madness_per_second_tooltip"                        "20"
+      "projectile_vision"                                 "200"
+      "turn_rate"                                         "70"
+      "permanent_radial_shriek"
+      {
+        "value"                                           "0"
+      }
+      "radial_blast_penalty"
+      {
+        "value"                                           "0"
+        "display_type"                                    "kDebuffPercentage"
+      }
+      "radial_blast_speed"                                "750"
+      "radial_blast_radius"
+      {
+        "value"                                           "550"
+        "affected_by_aoe_increase"                        "1"
+      }
+      "radial_blast_wave_thickness"                       "150"
+      "shuffle_parameter_blend_per_second"                "3"
+    }
+  }
+}

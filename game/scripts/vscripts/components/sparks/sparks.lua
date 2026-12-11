@@ -235,6 +235,7 @@ function Sparks:FindDefaultSparkForHero(hero)
     npc_dota_hero_bane = "midas",
     npc_dota_hero_batrider = "midas",
     npc_dota_hero_beastmaster = "power",
+    npc_dota_hero_bex = "midas",
     npc_dota_hero_bloodseeker = "power", -- cleave
     npc_dota_hero_bounty_hunter = "midas",
     npc_dota_hero_brewmaster = "midas",

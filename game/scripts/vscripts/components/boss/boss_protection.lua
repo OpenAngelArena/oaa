@@ -11,6 +11,8 @@ if not BossProtectionFilter then
     bane_nightmare = true, -- to prevent weird interactions
     batrider_flaming_lasso = true, -- pierces bkb
     beastmaster_primal_roar = true, -- pierces bkb
+    bex_eldritch_grasp = true, -- pulls units, to prevent weird interactions
+    bex_engorge = true, -- swallows units (out of world) and spits them out, to prevent weird interactions
     brewmaster_storm_cyclone = true,
     --chaos_knight_reality_rift = true, -- displacement pierces bkb with the talent, sadly this displacement is not a modifier
     dawnbreaker_solar_guardian = true, -- pierce bkb
