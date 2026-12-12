@@ -23,9 +23,7 @@ function modifier_item_spell_lifesteal_oaa:OnCreated(kv)
   local ability = self:GetAbility()
   if ability and not ability:IsNull() then
     self.hero_spell_lifesteal = ability:GetSpecialValueFor("hero_spell_lifesteal")
-    self.creep_spell_lifesteal = ability:GetSpecialValueFor("creep_spell_lifesteal")
     self.unholy_hero_spell_lifesteal = ability:GetSpecialValueFor("unholy_hero_spell_lifesteal") or 0
-    self.unholy_creep_spell_lifesteal = ability:GetSpecialValueFor("unholy_creep_spell_lifesteal") or 0
     self.multiplier = ability:GetSpecialValueFor("lifesteal_multiplier") or 0
   end
 end
@@ -37,6 +35,7 @@ if IsServer() then
     local parent = self:GetParent()
     local attacker = event.attacker
     local damaged_unit = event.target
+    local inflictor = event.inflictor
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -63,30 +62,32 @@ if IsServer() then
       return
     end
 
+    -- Buildings and wards can't spell lifesteal
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
+
     -- Spell lifesteal should not work against buildings, wards and invulnerable units.
     if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
       return
     end
 
-    if event.damage_type == DAMAGE_TYPE_PURE then
-      return
-    end
-
-    if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
-      return
-    end
-
-    -- Ignore damage that has the no-reflect flag
-    if bit.band(event.damage_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
-      return
-    end
-
-    -- Don't heal while dead
+    -- Spell lifesteal should not work while dead
     if not attacker:IsAlive() then
       return
     end
 
-    -- 24.2.2023:
+    -- If there is an inflictor, it is most likely a spell, they are handled in OnTakeDamage
+    if inflictor and not inflictor:IsNull() then
+      return
+    end
+
+    -- We check for magical attacks here, spell category is handled in OnTakeDamage and barrier category is not real dmg
+    if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
+      return
+    end
+
+    -- 24.2.2023: Handles magic proc dmg from Monkey King Bar and Revenants Brooch
     -- event.original_damage = phys_dmg * crit_diff + magic proc dmg before reductions
     -- event.damage = phys_dmg * crit_diff * (1 - phys_reduction)
     local armor = damaged_unit:GetPhysicalArmorValue(false)
@@ -97,17 +98,24 @@ if IsServer() then
     local proc_damage = event.original_damage - event.damage / (1 - phys_reduction)
     if proc_damage > 50 then
       proc_damage = proc_damage * (1 - magic_resist)
-      self:ActualSpellLifesteal(attacker, damaged_unit, proc_damage)
+      local spell_lifesteal_event = {
+        attacker = attacker,
+        damage_type = event.damage_type,
+        damage_flags = event.damage_flags,
+        unit = damaged_unit,
+        damage = proc_damage,
+      }
+      self:ActualSpellLifesteal(spell_lifesteal_event)
     end
   end
   function modifier_item_spell_lifesteal_oaa:OnTakeDamage(event)
     local parent = self:GetParent()
+
     local attacker = event.attacker
-    local damaged_unit = event.unit
-    local inflictor = event.inflictor
-    local flags = event.damage_flags
-    local dmg_type = event.damage_type
     local damage = event.damage
+    local damaged_unit = event.unit
+    local dmg_category = event.damage_category
+    local inflictor = event.inflictor
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -133,6 +141,11 @@ if IsServer() then
     if damaged_unit.GetUnitName == nil then
       return
     end
+
+    -- Buildings and wards can't spell lifesteal
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
 
     -- Spell lifesteal should not work against buildings, wards and invulnerable units.
     if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
@@ -149,77 +162,35 @@ if IsServer() then
       return
     end
 
-    -- If there is no inflictor, damage is not dealt by a spell or item
-    -- reminder: some attacks have inflictor (e.g. Familiars have inflictor)
-    if not inflictor or inflictor:IsNull() then
-      return
-    end
-
-    -- Ignore damage with HP removal flag
-    if bit.band(flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
-      return
-    end
-
-    local succubus = attacker:FindAbilityByName("queenofpain_succubus")
-    local isSuccubus = succubus and succubus:GetLevel() > 0
-    local spellLifestealReflected = false
-    if isSuccubus then
-      spellLifestealReflected = succubus:GetSpecialValueFor("lifesteal_reflected") == 1
-    end
-
-    -- Ignore pure damage
-    if dmg_type == DAMAGE_TYPE_PURE then
-      if not isSuccubus then
-        return
+    local spell_lifesteal_bool = false
+    if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+      if event.damage_type ~= DAMAGE_TYPE_PHYSICAL and inflictor and not inflictor:IsNull() then
+        -- Magical attacks with inflictor; Magical attacks without inflictor are handled in OnDamageCalculated
+        spell_lifesteal_bool = true
       end
+    elseif dmg_category == DOTA_DAMAGE_CATEGORY_SPELL then
+      -- Spell damage
+      spell_lifesteal_bool = true
     end
 
-    -- Ignore damage that has the no-reflect flag
-    if bit.band(flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
-      -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-      if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-        return
-      end
-      if not spellLifestealReflected then
-        return
-      end
+    if spell_lifesteal_bool then
+      self:ActualSpellLifesteal(event)
     end
-
-    -- Ignore damage that has the no-spell-lifesteal flag
-    if bit.band(flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) > 0 then
-      -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-      if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-        return
-      end
-      if not spellLifestealReflected then
-        return
-      end
-    end
-
-    -- Ignore damage that has the no-spell-amplification flag
-    -- if bit.band(flags, DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION) > 0 then
-      -- if not spellLifestealReflected then
-        -- return
-      -- end
-    -- end
-
-    self:ActualSpellLifesteal(attacker, damaged_unit, damage)
   end
 end
 
-function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(attacker, damaged_unit, damage)
+-- Checks for Satanic/Blood Core or Bloodstone active before sending data to SpellLifestealOAA
+function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(event)
   local ab = self:GetAbility()
-
+  local attacker = event.attacker
   local nHeroHeal = self.hero_spell_lifesteal
-  local nCreepHeal = self.creep_spell_lifesteal
 
   -- Check for Satanic Core active spell lifesteal
-  if self.unholy_hero_spell_lifesteal > 0 and self.unholy_creep_spell_lifesteal > 0 and attacker:HasModifier("modifier_satanic_core_unholy") and attacker:HasModifier("modifier_item_satanic_core") then
+  if self.unholy_hero_spell_lifesteal > 0 and attacker:HasModifier("modifier_satanic_core_unholy") and attacker:HasModifier("modifier_item_satanic_core") then
     local mod = attacker:FindModifierByName("modifier_satanic_core_unholy")
     if ab and mod then
       if ab == mod:GetAbility() then
         nHeroHeal = self.unholy_hero_spell_lifesteal
-        nCreepHeal = self.unholy_creep_spell_lifesteal
       end
     end
   end
@@ -230,7 +201,6 @@ function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(attacker, damage
     if ab and mod then
       if ab == mod:GetAbility() then
         nHeroHeal = self.hero_spell_lifesteal * self.multiplier
-        nCreepHeal = self.creep_spell_lifesteal * self.multiplier
       end
     end
   end
@@ -242,22 +212,8 @@ function modifier_item_spell_lifesteal_oaa:ActualSpellLifesteal(attacker, damage
     --return 0
   --end
   --nHeroHeal = nHeroHeal / n
-  --nCreepHeal = nCreepHeal / n
 
-  -- Calculate the spell lifesteal (heal) amount
-  local heal_amount = damage * nHeroHeal / 100
-  -- Reduce spell lifesteal against creeps and illusions
-  if (damaged_unit:IsIllusion() and not damaged_unit:IsStrongIllusionOAA()) or (damaged_unit:IsCreep() and not damaged_unit:IsOAABoss() and not damaged_unit:IsCreepHero()) then
-    heal_amount = damage * nCreepHeal / 100
-  end
-
-  if heal_amount > 0 then
-    attacker:HealWithParams(heal_amount, ab, false, true, attacker, true)
-    -- Particle
-    local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-    ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
-    ParticleManager:ReleaseParticleIndex(particle)
-  end
+  SpellLifestealOAA(event, ab, nHeroHeal, 80)
 end
 
 function modifier_item_spell_lifesteal_oaa:NumberOfSameItemInstances()

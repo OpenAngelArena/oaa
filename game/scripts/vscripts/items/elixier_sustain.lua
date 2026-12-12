@@ -92,8 +92,6 @@ if IsServer() then
     local damage = event.damage
     local damaged_unit = event.unit
     local dmg_category = event.damage_category
-    local dmg_flags = event.damage_flags
-    local dmg_type = event.damage_type
     local inflictor = event.inflictor
 
     -- Check if attacker exists
@@ -145,7 +143,7 @@ if IsServer() then
     local lifesteal_bool = false
     local spell_lifesteal_bool = false
     if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
-      if dmg_type == DAMAGE_TYPE_PHYSICAL then
+      if event.damage_type == DAMAGE_TYPE_PHYSICAL then
         -- Physical attacks
         lifesteal_bool = true
       else
@@ -163,9 +161,9 @@ if IsServer() then
     end
 
     if spell_lifesteal_bool then
-      SpellLifestealOAA(attacker, dmg_type, dmg_flags, nil, self.hero_spell_lifesteal, damaged_unit, damage, 80)
+      SpellLifestealOAA(event, nil, self.hero_spell_lifesteal, 80)
     elseif lifesteal_bool then
-      NormalLifestealOAA(attacker, dmg_type, dmg_flags, nil, self.hero_lifesteal, damaged_unit, damage, 40)
+      NormalLifestealOAA(event, nil, self.hero_lifesteal, 40)
     end
   end
 end

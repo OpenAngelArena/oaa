@@ -353,7 +353,6 @@ if IsServer() then
     local attacker = event.attacker
     local damaged_unit = event.unit
     local damage = event.damage
-    local dmg_flags = event.damage_flags
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -409,7 +408,7 @@ if IsServer() then
     )
 
     if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
-      NormalLifestealOAA(attacker, event.damage_type, dmg_flags, ability, self.lifesteal, damaged_unit, damage, 40)
+      NormalLifestealOAA(event, ability, self.lifesteal, 40)
     end
   end
 end

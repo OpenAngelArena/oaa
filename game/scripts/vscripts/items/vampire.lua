@@ -169,8 +169,6 @@ if IsServer() then
     local attacker = event.attacker
     local damage = event.damage
     local damaged_unit = event.unit
-    local dmg_flags = event.damage_flags
-    local dmg_type = event.damage_type
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -244,15 +242,16 @@ if IsServer() then
     )
 
     if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
-      if dmg_type == DAMAGE_TYPE_PHYSICAL then
+      local lifesteal_worked = false
+      if event.damage_type == DAMAGE_TYPE_PHYSICAL then
         -- Vampire Fang intentionally does not have creep penalty
-        NormalLifestealOAA(attacker, dmg_type, dmg_flags, spell, lifesteal_percent, damaged_unit, damage, 0)
+        lifesteal_worked = NormalLifestealOAA(event, spell, lifesteal_percent, 0)
       else
         -- Vampire Fang lifesteal should work for magical attacks
-        SpellLifestealOAA(attacker, dmg_type, dmg_flags, spell, lifesteal_percent, damaged_unit, damage, 0)
+        lifesteal_worked = SpellLifestealOAA(event, spell, lifesteal_percent, 0)
       end
 
-      if parent:HasModifier( "modifier_item_vampire_active" ) then
+      if parent:HasModifier("modifier_item_vampire_active") and lifesteal_worked then
         ProjectileManager:CreateTrackingProjectile( {
           Target = parent,
           Source = damaged_unit,

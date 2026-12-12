@@ -30,7 +30,6 @@ function item_dagon_oaa_1:OnSpellStart()
   local hp_percent = self:GetSpecialValueFor("current_hp_dmg")
   --local burst_heal_percent = self:GetSpecialValueFor("burst_heal_percent")
   --local hero_spell_lifesteal = self:GetSpecialValueFor("hero_spell_lifesteal")
-  --local creep_spell_lifesteal = self:GetSpecialValueFor("creep_spell_lifesteal")
   local damage_type = DAMAGE_TYPE_MAGICAL
 
   local particle = ParticleManager:CreateParticle(particleName,  PATTACH_POINT_FOLLOW, caster)
@@ -91,7 +90,7 @@ function item_dagon_oaa_1:OnSpellStart()
     --heal_amount = damageDone * (burst_heal_percent - hero_spell_lifesteal) / 100
   --else
     -- For ancients and bosses
-    --heal_amount = damageDone * (burst_heal_percent - creep_spell_lifesteal) / 100
+    --heal_amount = damageDone * (burst_heal_percent - hero_spell_lifesteal * 0.2) / 100
   --end
   --caster:HealWithParams(heal_amount, self, false, true, caster, true)
 end

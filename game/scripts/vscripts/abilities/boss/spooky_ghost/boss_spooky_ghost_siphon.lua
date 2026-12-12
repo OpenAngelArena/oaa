@@ -176,7 +176,14 @@ function modifier_boss_spooky_ghost_siphon_debuff:OnIntervalThink()
 
   -- Heal the caster - same as spell lifesteal
   -- hardcoded dmg type and dmg flags on purpose so it always works
-  SpellLifestealOAA(caster, DAMAGE_TYPE_MAGICAL, DOTA_DAMAGE_FLAG_IGNORES_MAGIC_ARMOR, ability, heal_pct, parent, damage_dealt, 80)
+  local spell_lifesteal_event = {
+    attacker = caster,
+    damage_type = DAMAGE_TYPE_MAGICAL,
+    damage_flags = DOTA_DAMAGE_FLAG_IGNORES_MAGIC_ARMOR,
+    unit = parent,
+    damage = damage_dealt,
+  }
+  SpellLifestealOAA(spell_lifesteal_event, ability, heal_pct, 80)
 end
 
 function modifier_boss_spooky_ghost_siphon_debuff:OnDestroy()

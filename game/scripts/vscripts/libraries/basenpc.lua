@@ -764,7 +764,13 @@ if IsServer() then
   end
 
   -- Lifesteal for physical attacks, doesn't work for non-physical dmg
-  function NormalLifestealOAA(attacker, dmg_type, dmg_flags, ability, lifesteal_percent, victim, damage, creep_penalty)
+  function NormalLifestealOAA(event, ability, lifesteal_percent, creep_penalty)
+    local attacker = event.attacker
+    local dmg_type = event.damage_type
+    local dmg_flags = event.damage_flags
+    local victim = event.unit
+    local damage = event.damage
+
     -- Check for Monkey King ult procs
     if attacker:HasModifier("modifier_wukongs_command_oaa_no_lifesteal") then
       return
@@ -785,6 +791,17 @@ if IsServer() then
       return
     end
 
+    if event.inflictor then
+      --print("LIFESTEAL: inflictor is "..event.inflictor:GetAbilityName().." for attacker "..attacker:GetUnitName())
+      local forbidden_inflictors = {
+        gyrocopter_flak_cannon = true,
+        luna_moon_glaive = true,
+      }
+      if forbidden_inflictors[event.inflictor:GetAbilityName()] then
+        return
+      end
+    end
+
     -- Change lifesteal locally only
     local lifesteal = lifesteal_percent
 
@@ -800,16 +817,29 @@ if IsServer() then
 
     local health_restore = damage * lifesteal * 0.01
 
-    -- Apply lifesteal
-    attacker:HealWithParams(health_restore, ability, true, true, attacker, false)
+    if health_restore > 0 then
+      -- Apply lifesteal
+      attacker:HealWithParams(health_restore, ability, true, true, attacker, false)
 
-    -- Lifesteal particle
-    local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-    ParticleManager:ReleaseParticleIndex(particle)
+      -- Lifesteal particle
+      local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+      ParticleManager:ReleaseParticleIndex(particle)
+
+      return true
+    else
+      print("NormalLifestealOAA called with 0% lifesteal or 100%+ creep penalty.")
+      return false
+    end
   end
 
   -- Spell lifesteal and lifesteal for magical attacks, doesn't work for pure dmg unless the attacker fulfills a condition
-  function SpellLifestealOAA(attacker, dmg_type, dmg_flags, ability, spell_lifesteal_percent, victim, damage, creep_penalty)
+  function SpellLifestealOAA(event, ability, spell_lifesteal_percent, creep_penalty)
+    local attacker = event.attacker
+    local dmg_type = event.damage_type
+    local dmg_flags = event.damage_flags
+    local victim = event.unit
+    local damage = event.damage
+
     -- Ignore damage with HP removal flag
     if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
       return
@@ -866,13 +896,20 @@ if IsServer() then
 
     local health_restore = damage * spell_lifesteal * 0.01
 
-    -- Apply spell lifesteal
-    attacker:HealWithParams(health_restore, ability, false, true, attacker, true)
+    if health_restore > 0 then
+      -- Apply spell lifesteal
+      attacker:HealWithParams(health_restore, ability, false, true, attacker, true)
 
-    -- Spell lifesteal particle
-    local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-    ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
-    ParticleManager:ReleaseParticleIndex(particle)
+      -- Spell lifesteal particle
+      local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+      ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
+      ParticleManager:ReleaseParticleIndex(particle)
+
+      return true
+    else
+      print("SpellLifestealOAA called with 0% lifesteal or 100%+ creep penalty.")
+      return false
+    end
   end
 end
 

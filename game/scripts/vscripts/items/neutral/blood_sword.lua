@@ -56,7 +56,6 @@ if IsServer() then
     local damage = event.damage
     local damaged_unit = event.unit
     local dmg_category = event.damage_category
-    local dmg_flags = event.damage_flags
     local dmg_type = event.damage_type
 
     -- Check if attacker exists
@@ -132,10 +131,10 @@ if IsServer() then
 
     if ufResult == UF_SUCCESS then
       if dmg_type == DAMAGE_TYPE_PHYSICAL then
-        NormalLifestealOAA(attacker, dmg_type, dmg_flags, ability, ability:GetSpecialValueFor("active_lifesteal_percent"), damaged_unit, damage, 40)
+        NormalLifestealOAA(event, ability, ability:GetSpecialValueFor("active_lifesteal_percent"), 40)
       else
         -- Blood Sword lifesteal should work for magical attacks
-        SpellLifestealOAA(attacker, dmg_type, dmg_flags, ability, ability:GetSpecialValueFor("active_lifesteal_percent"), damaged_unit, damage, 80)
+        SpellLifestealOAA(event, ability, ability:GetSpecialValueFor("active_lifesteal_percent"), 80)
       end
     end
 

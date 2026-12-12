@@ -142,7 +142,14 @@ if IsServer() then
 
     if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
       -- hardcoded dmg type and dmg flags on purpose so it always works; we are not sure if GetModifierProcAttack_Feedback returns correct dmg type and dmg flags so this is safer
-      NormalLifestealOAA(attacker, DAMAGE_TYPE_PHYSICAL, DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR, ability, lifesteal_percent, target, math.min(damage, target:GetHealth()), 40)
+      local lifesteal_event = {
+        attacker = attacker,
+        damage_type = DAMAGE_TYPE_PHYSICAL,
+        damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR,
+        unit = target,
+        damage = math.min(damage, target:GetHealth()),
+      }
+      NormalLifestealOAA(lifesteal_event, ability, lifesteal_percent, 40)
     end
   end
 end

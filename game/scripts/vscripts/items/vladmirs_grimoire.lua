@@ -297,8 +297,6 @@ if IsServer() then
     local damage = event.damage -- essential
     local damaged_unit = event.unit -- essential
     local dmg_category = event.damage_category
-    local dmg_flags = event.damage_flags
-    local dmg_type = event.damage_type
     local inflictor = event.inflictor
 
     -- Check if item that provides this aura exists
@@ -360,7 +358,7 @@ if IsServer() then
     local lifesteal_bool = false
     local spell_lifesteal_bool = false
     if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
-      if dmg_type == DAMAGE_TYPE_PHYSICAL then
+      if event.damage_type == DAMAGE_TYPE_PHYSICAL then
         -- Physical attacks
         lifesteal_bool = true
       else
@@ -378,9 +376,9 @@ if IsServer() then
     end
 
     if spell_lifesteal_bool then
-      SpellLifestealOAA(attacker, dmg_type, dmg_flags, ability, ability:GetSpecialValueFor("spell_lifesteal_aura"), damaged_unit, damage, 80)
+      SpellLifestealOAA(event, ability, ability:GetSpecialValueFor("spell_lifesteal_aura"), 80)
     elseif lifesteal_bool then
-      NormalLifestealOAA(attacker, dmg_type, dmg_flags, ability, ability:GetSpecialValueFor("lifesteal_aura"), damaged_unit, damage, 40)
+      NormalLifestealOAA(event, ability, ability:GetSpecialValueFor("lifesteal_aura"), 40)
     end
   end
 end
