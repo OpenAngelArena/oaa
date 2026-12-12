@@ -292,9 +292,12 @@ if IsServer() then
   function modifier_item_vladmirs_grimoire_aura_effect:OnTakeDamage(event)
     local parent = self:GetParent()
     local ability = self:GetAbility()
+
     local attacker = event.attacker -- essential
-    local damaged_unit = event.unit -- essential
     local damage = event.damage -- essential
+    local damaged_unit = event.unit -- essential
+    local dmg_category = event.damage_category
+    local inflictor = event.inflictor
 
     -- Check if item that provides this aura exists
     if not ability or ability:IsNull() then
@@ -326,15 +329,15 @@ if IsServer() then
       return
     end
 
-    -- Check if entity is an item, rune or something weird
+    -- Check if damaged entity is an item, rune or something weird
     if damaged_unit.GetUnitName == nil then
       return
     end
 
-    -- Buildings and wards can't lifesteal and spell lifesteal
-    if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
-      return
-    end
+    -- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
 
     -- Lifesteal and spell lifesteal should not work against buildings, wards and invulnerable units.
     if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
@@ -351,125 +354,33 @@ if IsServer() then
       return
     end
 
-    local dmg_type = event.damage_type
-    local dmg_flags = event.damage_flags
-    local inflictor = event.inflictor
-    local dmg_category = event.damage_category
-
-    -- Ignore damage with HP removal flag
-    if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
-      return
+    -- Determine lifesteal or spell lifesteal
+    local lifesteal_bool = false
+    local spell_lifesteal_bool = false
+    if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+      if event.damage_type == DAMAGE_TYPE_PHYSICAL then
+        -- Physical attacks
+        lifesteal_bool = true
+      else
+        -- Magical attacks
+        spell_lifesteal_bool = true
+      end
+    elseif dmg_category == DOTA_DAMAGE_CATEGORY_SPELL then
+      -- Spell damage
+      spell_lifesteal_bool = true
     end
 
-    -- Distinguish lifesteal and spell lifesteal
-    if inflictor or dmg_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
-      self:GrimoireSpellLifesteal(attacker, dmg_type, dmg_flags, ability, damaged_unit, damage)
-    elseif dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK and dmg_type ~= DAMAGE_TYPE_PHYSICAL then
-      self:GrimoireSpellLifesteal(attacker, dmg_type, dmg_flags, ability, damaged_unit, damage)
-    else
-      self:GrimoireNormalLifesteal(attacker, dmg_type, dmg_flags, ability, damaged_unit, damage)
+    if not inflictor or inflictor:IsNull() then
+      -- Normal attacks and weird stuff do not have inflictor
+      lifesteal_bool = true
+    end
+
+    if spell_lifesteal_bool then
+      SpellLifestealOAA(event, ability, ability:GetSpecialValueFor("spell_lifesteal_aura"), 80)
+    elseif lifesteal_bool then
+      NormalLifestealOAA(event, ability, ability:GetSpecialValueFor("lifesteal_aura"), 40)
     end
   end
-end
-
-function modifier_item_vladmirs_grimoire_aura_effect:GrimoireSpellLifesteal(attacker, dmg_type, dmg_flags, ability, damaged_unit, damage)
-  local succubus = attacker:FindAbilityByName("queenofpain_succubus")
-  local isSuccubus = succubus and succubus:GetLevel() > 0
-  local spellLifestealReflected = false
-  if isSuccubus then
-    spellLifestealReflected = succubus:GetSpecialValueFor("lifesteal_reflected") == 1
-  end
-
-  -- Ignore pure damage
-  if dmg_type == DAMAGE_TYPE_PURE then
-    if not isSuccubus then
-      return
-    end
-  end
-
-  -- Ignore damage that has the no-reflect flag
-  if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
-    -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-    if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-      return
-    end
-    if not spellLifestealReflected then
-      return
-    end
-  end
-
-  -- Ignore damage that has the no-spell-lifesteal flag
-  if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) > 0 then
-    -- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-    if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-      return
-    end
-    if not spellLifestealReflected then
-      return
-    end
-  end
-
-  -- Ignore damage with no-spell-amplification flag
-  -- if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION) > 0 then
-    -- return
-  -- end
-
-  -- Get spell lifesteal percent
-  local spell_lifesteal_percent = ability:GetSpecialValueFor("spell_lifesteal_aura")
-
-  -- Reduce spell lifesteal against creeps and illusions by 80% (1/5 = 20% = 0.2)
-  if (damaged_unit:IsIllusion() and not damaged_unit:IsStrongIllusionOAA()) or (damaged_unit:IsCreep() and not damaged_unit:IsCreepHero()) then
-    spell_lifesteal_percent = spell_lifesteal_percent / 5
-  end
-
-  local health_restore = damage * spell_lifesteal_percent * 0.01
-
-  -- Apply spell lifesteal
-  attacker:HealWithParams(health_restore, ability, false, true, attacker, true)
-
-  -- Spell lifesteal particle
-  local particle1 = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-  ParticleManager:SetParticleControl(particle1, 0, attacker:GetAbsOrigin())
-  ParticleManager:ReleaseParticleIndex(particle1)
-end
-
-function modifier_item_vladmirs_grimoire_aura_effect:GrimoireNormalLifesteal(attacker, dmg_type, dmg_flags, ability, damaged_unit, damage)
-  -- Check for Monkey King ult procs
-  if attacker:HasModifier("modifier_wukongs_command_oaa_no_lifesteal") then
-    return
-  end
-
-  -- Ignore magical and pure dmg
-  if dmg_type ~= DAMAGE_TYPE_PHYSICAL then
-    return
-  end
-
-  -- Ignore damage that has the no-reflect flag
-  if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
-    return
-  end
-
-  -- Get lifesteal percent
-  local lifesteal_percent = ability:GetSpecialValueFor("lifesteal_aura")
-
-  -- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
-  if damaged_unit:IsIllusion() then
-    lifesteal_percent = lifesteal_percent / 2
-  end
-
-  -- Reduce lifesteal against creeps by 40%
-  if damaged_unit:IsCreep() and not damaged_unit:IsOAABoss() and not damaged_unit:IsCreepHero() then
-    lifesteal_percent = lifesteal_percent * 0.6
-  end
-
-  local health_restore = damage * lifesteal_percent * 0.01
-
-  -- Apply lifesteal
-  attacker:HealWithParams(health_restore, ability, true, true, attacker, false)
-
-  -- Lifesteal particle
-  local particle2 = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-  ParticleManager:ReleaseParticleIndex(particle2)
 end
 
 function modifier_item_vladmirs_grimoire_aura_effect:OnTooltip()

@@ -80,8 +80,8 @@
     "AbilityValues"
     {
       "bonus_hp_regen"                                    "30"
-      "bonus_lifesteal"                                   "50" // 60% of this against creeps
-      "bonus_spell_lifesteal"                             "30" // 5th against creeps
+      "bonus_lifesteal"                                   "33" // reduced by 40% against creeps
+      "bonus_spell_lifesteal"                             "28" // reduced by 80% against creeps
       "duration"                                          "180"
     }
   }
