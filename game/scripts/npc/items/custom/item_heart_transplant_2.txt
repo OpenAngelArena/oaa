@@ -70,13 +70,15 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_strength"                                    "55 75"
-      "bonus_health"                                      "300 550"
-      "health_regen_pct"                                  "1.5"
+      "bonus_strength"                                    "0"
+      "bonus_health"                                      "1400 1800"
+      "health_regen_pct"                                  "1"
+      "missing_health_regen"                              "1.5"
       "cooldown"                                          "5"
-      "transplant_bonus_strength"                         "50 70"
-      "transplant_bonus_health"                           "300 550"
-      "transplant_health_regen_pct"                       "1.3"
+      "transplant_bonus_strength"                         "65 85"
+      "transplant_bonus_health"                           "0"
+      "transplant_health_regen_pct"                       "1"
+      "transplant_missing_health_regen"                   "1.5"
       "transplant_max_range"                              "1000"
       "transplant_max_duration"                           "12"
     }
