@@ -1,7 +1,5 @@
 item_vampire = class(ItemBaseClass)
 
-local vampire = {}
-
 LinkLuaModifier("modifier_item_vampire", "items/vampire.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_vampire_active", "items/vampire.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_vampire_active_detect_life_effect", "items/vampire.lua", LUA_MODIFIER_MOTION_NONE)
@@ -167,12 +165,10 @@ if IsServer() then
   function modifier_item_vampire:OnTakeDamage(event)
     local parent = self:GetParent()
     local spell = self:GetAbility()
-    local attacker = event.attacker
-    local damaged_unit = event.unit
 
-    if not spell or spell:IsNull() then
-      return
-    end
+    local attacker = event.attacker
+    local damage = event.damage
+    local damaged_unit = event.unit
 
     -- Check if attacker exists
     if not attacker or attacker:IsNull() then
@@ -184,13 +180,88 @@ if IsServer() then
       return
     end
 
-    -- Check if damaged entity exists
+    -- Check if damaged entity exists (recently dead units could be marked as Null)
     if not damaged_unit or damaged_unit:IsNull() then
       return
     end
 
-    if not parent:HasModifier("modifier_item_vampire_active") then
-      vampire.lifesteal(self, event, spell, parent, spell:GetSpecialValueFor('lifesteal_percent'))
+    -- Ignore self damage - this is a part of UnitFilter used later
+    --if damaged_unit == attacker then
+      --return
+    --end
+
+    -- Check if damaged entity is an item, rune or something weird
+    if damaged_unit.GetUnitName == nil then
+      return
+    end
+
+    -- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
+
+    -- Lifesteal should not work against buildings, wards and invulnerable units - this is a part of UnitFilter used later
+    --if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
+      --return
+    --end
+
+    -- Lifesteal should not work while dead
+    if not attacker:IsAlive() then
+      return
+    end
+
+    -- Check damage if 0 or negative
+    if damage <= 0 then
+      return
+    end
+
+    -- Check procRecords
+    if not self.procRecords[event.record] then
+      return
+    end
+
+    self.procRecords[event.record] = nil
+
+    -- Check if ability/item exists (not in inventory)
+    if not spell or spell:IsNull() then
+      return
+    end
+
+    local lifesteal_percent = spell:GetSpecialValueFor('lifesteal_percent')
+    -- Active lifesteal only from 1 Vampire Fang -> prevent 1 active Vampire Fang activating other vampire fangs, passive lifesteal can stack
+    if parent:HasModifier("modifier_item_vampire_active") and self:IsFirstItemInInventory() then
+      lifesteal_percent = spell:GetSpecialValueFor('active_lifesteal_percent')
+    end
+
+    local ufResult = UnitFilter(
+      damaged_unit,
+      DOTA_UNIT_TARGET_TEAM_ENEMY,
+      bit.bor(DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_HERO),
+      bit.bor(DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, DOTA_UNIT_TARGET_FLAG_DEAD),
+      parent:GetTeamNumber()
+    )
+
+    if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+      local lifesteal_worked = false
+      if event.damage_type == DAMAGE_TYPE_PHYSICAL then
+        -- Vampire Fang intentionally does not have creep penalty
+        lifesteal_worked = NormalLifestealOAA(event, spell, lifesteal_percent, 0)
+      else
+        -- Vampire Fang lifesteal should work for magical attacks
+        lifesteal_worked = SpellLifestealOAA(event, spell, lifesteal_percent, 0)
+      end
+
+      if parent:HasModifier("modifier_item_vampire_active") and lifesteal_worked then
+        ProjectileManager:CreateTrackingProjectile( {
+          Target = parent,
+          Source = damaged_unit,
+          EffectName = "particles/items/vampire/vampire_projectile.vpcf",
+          iMoveSpeed = 600,
+          vSourceLoc = damaged_unit:GetOrigin(),
+          bDodgeable = false,
+          bProvidesVision = false,
+        } )
+      end
     end
   end
 end
@@ -244,10 +315,6 @@ end
 
 function modifier_item_vampire_active:OnCreated()
   if IsServer() then
-    if not self.procRecords then
-      self.procRecords = {}
-    end
-
     local parent = self:GetParent()
     local ability = self:GetAbility()
     local interval = 1/4
@@ -270,9 +337,6 @@ end
 
 function modifier_item_vampire_active:OnRefresh()
   if IsServer() then
-    if not self.procRecords then
-      self.procRecords = {}
-    end
 
     if self.particle then
       ParticleManager:DestroyParticle(self.particle, true)
@@ -334,8 +398,8 @@ end
 function modifier_item_vampire_active:DeclareFunctions()
   return {
     MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
-    MODIFIER_EVENT_ON_TAKEDAMAGE,
-    MODIFIER_EVENT_ON_ATTACK_LANDED,
+    --MODIFIER_EVENT_ON_TAKEDAMAGE, -- lifesteal handled in modifier_item_vampire
+    --MODIFIER_EVENT_ON_ATTACK_LANDED, -- lifesteal handled in modifier_item_vampire
   }
 end
 
@@ -349,159 +413,6 @@ function modifier_item_vampire_active:GetModifierPreAttack_BonusDamage()
       return ability:GetSpecialValueFor("night_bonus_damage")
     else
       return 50
-    end
-  end
-end
-
-if IsServer() then
-  -- Have to check for process_procs flag in OnAttackLanded as the flag won't be set in OnTakeDamage
-  function modifier_item_vampire_active:OnAttackLanded(event)
-    local parent = self:GetParent()
-    local attacker = event.attacker
-    local target = event.target
-
-    -- Check if attacker exists
-    if not attacker or attacker:IsNull() then
-      return
-    end
-
-    -- Check if attacker has this modifier
-    if attacker ~= parent then
-      return
-    end
-
-    -- Check if attacked entity exists
-    if not target or target:IsNull() then
-      return
-    end
-
-    -- Check if attacked entity is an item, rune or something weird
-    if target.GetUnitName == nil then
-      return
-    end
-
-    self.procRecords[event.record] = true
-  end
-
-  function modifier_item_vampire_active:OnTakeDamage(event)
-    local parent = self:GetParent()
-    local spell = self:GetAbility()
-    local attacker = event.attacker
-    local damaged_unit = event.unit
-
-    if not spell or spell:IsNull() then
-      return
-    end
-
-    -- Check if attacker exists
-    if not attacker or attacker:IsNull() then
-      return
-    end
-
-    -- Check if attacker has this modifier
-    if attacker ~= parent then
-      return
-    end
-
-    -- Check if damaged entity exists
-    if not damaged_unit or damaged_unit:IsNull() then
-      return
-    end
-
-    vampire.lifesteal(self, event, spell, parent, spell:GetSpecialValueFor('active_lifesteal_percent'))
-  end
-
-  function vampire:lifesteal(event, spell, parent, amount)
-    if not event or not parent or parent:IsNull() or not amount then
-      return
-    end
-
-    local attacker = event.attacker
-    local damaged_unit = event.unit
-    local damage = event.damage
-    local lifesteal_percent = amount
-
-    -- Check if attacker exists
-    if not attacker or attacker:IsNull() then
-      return
-    end
-
-    -- Check if attacker has this modifier
-    if attacker ~= parent or not self.procRecords[event.record] then
-      return
-    end
-
-    -- Check if damaged entity exists (recently dead units could be marked as Null)
-    if not damaged_unit or damaged_unit:IsNull() then
-      return
-    end
-
-    -- Don't heal while dead
-    if not parent:IsAlive() then
-      return
-    end
-
-    self.procRecords[event.record] = nil
-
-    -- Check if damage and lifesteal are > 0
-    if damage <= 0 or lifesteal_percent <= 0 then
-      return
-    end
-
-    -- Vampire Fang lifesteal should work for all attacks
-    if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
-      return
-    end
-
-    -- Vampire Fang lifesteal should not work for pure damage
-    if event.damage_type == DAMAGE_TYPE_PURE then
-      return
-    end
-
-    if parent:HasModifier("modifier_wukongs_command_oaa_no_lifesteal") then
-      return
-    end
-
-    local parentTeam = parent:GetTeamNumber()
-
-    local ufResult = UnitFilter(
-      damaged_unit,
-      DOTA_UNIT_TARGET_TEAM_ENEMY,
-      bit.bor(DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_HERO),
-      bit.bor(DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES, DOTA_UNIT_TARGET_FLAG_DEAD),
-      parentTeam
-    )
-
-    -- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
-    if damaged_unit:IsIllusion() then
-      lifesteal_percent = lifesteal_percent / 2
-    end
-
-    -- Reduce lifesteal against creeps by 40% (Vampire Fang intentionally does not have penalty)
-    --if damaged_unit:IsCreep() and not damaged_unit:IsOAABoss() and not damaged_unit:IsCreepHero() then
-      --lifesteal_percent = lifesteal_percent * 0.6
-    --end
-
-    if ufResult == UF_SUCCESS then
-      local health_restore = damage * lifesteal_percent * 0.01
-
-      -- Apply Lifesteal
-      parent:HealWithParams(health_restore, spell, true, true, parent, false)
-
-      local part = ParticleManager:CreateParticle( "particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN, parent )
-      ParticleManager:ReleaseParticleIndex( part )
-
-      if parent:HasModifier( "modifier_item_vampire_active" ) then
-        ProjectileManager:CreateTrackingProjectile( {
-          Target = parent,
-          Source = damaged_unit,
-          EffectName = "particles/items/vampire/vampire_projectile.vpcf",
-          iMoveSpeed = 600,
-          vSourceLoc = damaged_unit:GetOrigin(),
-          bDodgeable = false,
-          bProvidesVision = false,
-        } )
-      end
     end
   end
 end

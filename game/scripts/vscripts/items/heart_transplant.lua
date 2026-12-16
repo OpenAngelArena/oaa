@@ -42,7 +42,8 @@ function item_heart_transplant:OnSpellStart()
 
   local transplant_max_duration = self:GetSpecialValueFor("transplant_max_duration")
 
-  -- Intentionally NOT affected by Buff Amp
+  -- Buff Amp
+  local real_buff_duration = GetValueChangedByBuffAmplification(transplant_max_duration, target, caster)
 
   -- Remove the previous instance of heart transplant - only allow one active transfer
   if self.transferred_buff and not self.transferred_buff:IsNull() then
@@ -50,10 +51,10 @@ function item_heart_transplant:OnSpellStart()
   end
 
   -- Apply a Heart Transplant buff to the target unit
-  self.transferred_buff = target:AddNewModifier(caster, self, "modifier_item_heart_transplant_buff", {duration = transplant_max_duration})
+  self.transferred_buff = target:AddNewModifier(caster, self, "modifier_item_heart_transplant_buff", {duration = real_buff_duration})
 
   -- Apply a Heart Transplant debuff to the caster
-  caster:AddNewModifier(caster, self, "modifier_item_heart_transplant_debuff", {duration = transplant_max_duration+0.1})
+  caster:AddNewModifier(caster, self, "modifier_item_heart_transplant_debuff", {duration = real_buff_duration+0.1})
 
   -- Activation Sound
   --caster:EmitSound("")
@@ -106,6 +107,7 @@ function modifier_item_heart_transplant_passive:OnRefresh()
     self.str = ability:GetSpecialValueFor("bonus_strength")
     self.hp = ability:GetSpecialValueFor("bonus_health")
     self.regen = ability:GetSpecialValueFor("health_regen_pct")
+    self.missing_hp_to_regen = ability:GetSpecialValueFor("missing_health_regen")
     self.t_str = ability:GetSpecialValueFor("transplant_bonus_strength")
     self.t_hp = ability:GetSpecialValueFor("transplant_bonus_health")
     self.t_regen = ability:GetSpecialValueFor("transplant_health_regen_pct")
@@ -128,26 +130,25 @@ function modifier_item_heart_transplant_passive:DeclareFunctions()
     MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
     MODIFIER_PROPERTY_HEALTH_BONUS,
     MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE,
+    MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
     --MODIFIER_EVENT_ON_TAKEDAMAGE
   }
 end
 
 function modifier_item_heart_transplant_passive:GetModifierBonusStats_Strength()
   local parent = self:GetParent()
-  local bonus_str = self.str or self:GetAbility():GetSpecialValueFor("bonus_strength")
-  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_str then
-    return bonus_str - self.t_str
+  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_str > 0 then
+    return self.str - self.t_str
   end
-  return bonus_str
+  return self.str
 end
 
 function modifier_item_heart_transplant_passive:GetModifierHealthBonus()
   local parent = self:GetParent()
-  local bonus_hp = self.hp or self:GetAbility():GetSpecialValueFor("bonus_health")
-  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_hp then
-    return bonus_hp - self.t_hp
+  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_hp > 0 then
+    return self.hp - self.t_hp
   end
-  return bonus_hp
+  return self.hp
 end
 
 function modifier_item_heart_transplant_passive:GetModifierHealthRegenPercentage()
@@ -156,11 +157,26 @@ function modifier_item_heart_transplant_passive:GetModifierHealthRegenPercentage
   if parent:HasModifier("modifier_item_heart") or self:GetStackCount() ~= 2 then
     return 0
   end
-  local bonus_regen = self.regen or self:GetAbility():GetSpecialValueFor("health_regen_pct")
-  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_regen then
-    return bonus_regen - self.t_regen
+  if parent:HasModifier("modifier_item_heart_transplant_debuff") and self.t_regen > 0 then
+    return self.regen - self.t_regen
   end
-  return bonus_regen
+  return self.regen
+end
+
+function modifier_item_heart_transplant_passive:GetModifierConstantHealthRegen()
+  local parent = self:GetParent()
+  -- Prevent stacking with Heart of Tarrasque and other Heart Transplants -> Heart of Tarrasque has higher priority
+  if parent:HasModifier("modifier_item_heart") or self:GetStackCount() ~= 2 then
+    return 0
+  end
+  if parent:HasModifier("modifier_item_heart_transplant_debuff") then
+    return 0
+  end
+  if IsServer() then
+    return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+  else
+    return self.missing_hp_to_regen * (parent:GetMaxHealth() - parent:GetHealth()) * 0.01
+  end
 end
 
 -- function modifier_item_heart_transplant_passive:OnTakeDamage(event)
@@ -241,6 +257,7 @@ function modifier_item_heart_transplant_buff:OnRefresh()
     self.str = ability:GetSpecialValueFor("transplant_bonus_strength")
     self.hp = ability:GetSpecialValueFor("transplant_bonus_health")
     self.regen = ability:GetSpecialValueFor("transplant_health_regen_pct")
+    self.missing_hp_to_regen = ability:GetSpecialValueFor("transplant_missing_health_regen")
   end
 
   if IsServer() then
@@ -335,6 +352,7 @@ function modifier_item_heart_transplant_buff:DeclareFunctions()
     MODIFIER_PROPERTY_HEALTH_BONUS, -- does not work on creeps, thanks Valve
     --MODIFIER_PROPERTY_EXTRA_HEALTH_BONUS, -- does not work on creeps, thanks Valve
     MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE,
+    MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
   }
 end
 
@@ -374,6 +392,18 @@ function modifier_item_heart_transplant_buff:GetModifierHealthRegenPercentage()
   end
 
   return 0
+end
+
+function modifier_item_heart_transplant_buff:GetModifierConstantHealthRegen()
+  local parent = self:GetParent()
+  if parent.HasModifier == nil then
+    return 0
+  end
+  if IsServer() then
+    return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+  else
+    return self.missing_hp_to_regen * (parent:GetMaxHealth() - parent:GetHealth()) * 0.01
+  end
 end
 
 function modifier_item_heart_transplant_buff:GetTexture()

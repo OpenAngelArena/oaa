@@ -2,7 +2,7 @@
 {
   "madstone_limits"
   {
-    "madstone_no_limit_time"                              "40:00"
+    "madstone_no_limit_time"                              "45:00"
   }
 
   "neutral_tiers"
@@ -275,7 +275,8 @@
       "start_time"                                        "35:00"
       "trinket_options"                                   "5"
       "enhancement_options"                               "5"
-      "craft_cost"                                        "10"
+      "craft_cost"                                        "14"
+      "recraft_cost"                                      "6"
       "xp_bonus"                                          "0"
       // possible replacements: item_spider_legs; item_giant_maul; item_demonicon; item_unrelenting_eye; item_princes_knife
       "item_pools"

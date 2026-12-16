@@ -3,8 +3,8 @@
 //====================================================================================
 "DOTA_Tooltip_Ability_item_satanic_core_1"                                      "Blood Core"
 "DOTA_Tooltip_Ability_item_recipe_satanic_core_1"                               "Blood Core Recipe"
-"DOTA_Tooltip_Ability_item_satanic_core_1_Description"                          "<h1>Active: Unholy Wrath</h1>Increases spell lifesteal to %unholy_hero_spell_lifesteal%%% against heroes and to %unholy_creep_spell_lifesteal%%% against creeps for %duration% seconds."
-//\n<h1>Passive: Spell Lifesteal</h1>%hero_lifesteal%%% of spell damage dealt to enemy heroes is returned to the owner as health, regardless of spell damage type.<br><br>Spell lifesteal is reduced to %creep_lifesteal%%% against creeps.
+"DOTA_Tooltip_Ability_item_satanic_core_1_Description"                          "<h1>Active: Unholy Wrath</h1>Increases spell lifesteal to %unholy_hero_spell_lifesteal%%% (reduced by 80%% against creeps and illusions) for %duration% seconds."
+//\n<h1>Passive: Spell Lifesteal</h1>%hero_lifesteal%%% of spell damage dealt to enemy heroes is returned to the owner as health, regardless of spell damage type.<br><br>Spell lifesteal is reduced to against creeps.
 "DOTA_Tooltip_Ability_item_satanic_core_1_Lore"                                 "A Dark Young soul from the bowels of the ancient beast."
 "DOTA_Tooltip_Ability_item_satanic_core_1_Note0"                                "Illusions are treated as creeps for the spell lifesteal."
 "DOTA_Tooltip_Ability_item_satanic_core_1_Note1"                                "Universal heroes gain +11/14/18/22/25 to each attribute."
@@ -14,7 +14,6 @@
 "DOTA_Tooltip_Ability_item_satanic_core_1_bonus_aoe"                            "+$aoe_bonus"
 "DOTA_Tooltip_Ability_item_satanic_core_1_bonus_mp_regen"                       "+$mana_regen"
 "DOTA_Tooltip_Ability_item_satanic_core_1_hero_spell_lifesteal"                 "%+Hero Spell Lifesteal"
-"DOTA_Tooltip_Ability_item_satanic_core_1_creep_spell_lifesteal"                "%+Creep Spell Lifesteal"
 //"DOTA_Tooltip_Ability_item_satanic_core_1_hp_regen_amp"                         "%+Self HP Regen and Lifesteal Amp"
 //"DOTA_Tooltip_Ability_item_satanic_core_1_bonus_status_resist"                  "%+$status_resist"
 
@@ -30,7 +29,6 @@
 "DOTA_Tooltip_Ability_item_satanic_core_2_bonus_aoe"                            "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_aoe}"
 "DOTA_Tooltip_Ability_item_satanic_core_2_bonus_mp_regen"                       "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_mp_regen}"
 "DOTA_Tooltip_Ability_item_satanic_core_2_hero_spell_lifesteal"                 "#{DOTA_Tooltip_Ability_item_satanic_core_1_hero_spell_lifesteal}"
-"DOTA_Tooltip_Ability_item_satanic_core_2_creep_spell_lifesteal"                "#{DOTA_Tooltip_Ability_item_satanic_core_1_creep_spell_lifesteal}"
 
 "DOTA_Tooltip_Ability_item_satanic_core_3"                                      "#{DOTA_Tooltip_Ability_item_satanic_core_1}"
 "DOTA_Tooltip_Ability_item_recipe_satanic_core_3"                               "#{DOTA_Tooltip_Ability_item_recipe_satanic_core_1}"
@@ -44,7 +42,6 @@
 "DOTA_Tooltip_Ability_item_satanic_core_3_bonus_aoe"                            "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_aoe}"
 "DOTA_Tooltip_Ability_item_satanic_core_3_bonus_mp_regen"                       "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_mp_regen}"
 "DOTA_Tooltip_Ability_item_satanic_core_3_hero_spell_lifesteal"                 "#{DOTA_Tooltip_Ability_item_satanic_core_1_hero_spell_lifesteal}"
-"DOTA_Tooltip_Ability_item_satanic_core_3_creep_spell_lifesteal"                "#{DOTA_Tooltip_Ability_item_satanic_core_1_creep_spell_lifesteal}"
 
 "DOTA_Tooltip_Ability_item_satanic_core_4"                                      "#{DOTA_Tooltip_Ability_item_satanic_core_1}"
 "DOTA_Tooltip_Ability_item_recipe_satanic_core_4"                               "#{DOTA_Tooltip_Ability_item_recipe_satanic_core_1}"
@@ -58,7 +55,6 @@
 "DOTA_Tooltip_Ability_item_satanic_core_4_bonus_aoe"                            "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_aoe}"
 "DOTA_Tooltip_Ability_item_satanic_core_4_bonus_mp_regen"                       "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_mp_regen}"
 "DOTA_Tooltip_Ability_item_satanic_core_4_hero_spell_lifesteal"                 "#{DOTA_Tooltip_Ability_item_satanic_core_1_hero_spell_lifesteal}"
-"DOTA_Tooltip_Ability_item_satanic_core_4_creep_spell_lifesteal"                "#{DOTA_Tooltip_Ability_item_satanic_core_1_creep_spell_lifesteal}"
 
 "DOTA_Tooltip_Ability_item_satanic_core_5"                                      "#{DOTA_Tooltip_Ability_item_satanic_core_1}"
 "DOTA_Tooltip_Ability_item_recipe_satanic_core_5"                               "#{DOTA_Tooltip_Ability_item_recipe_satanic_core_1}"
@@ -72,7 +68,6 @@
 "DOTA_Tooltip_Ability_item_satanic_core_5_bonus_aoe"                            "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_aoe}"
 "DOTA_Tooltip_Ability_item_satanic_core_5_bonus_mp_regen"                       "#{DOTA_Tooltip_Ability_item_satanic_core_1_bonus_mp_regen}"
 "DOTA_Tooltip_Ability_item_satanic_core_5_hero_spell_lifesteal"                 "#{DOTA_Tooltip_Ability_item_satanic_core_1_hero_spell_lifesteal}"
-"DOTA_Tooltip_Ability_item_satanic_core_5_creep_spell_lifesteal"                "#{DOTA_Tooltip_Ability_item_satanic_core_1_creep_spell_lifesteal}"
 
 "DOTA_Tooltip_modifier_satanic_core_unholy"                                     "Unholy Wrath"
 "DOTA_Tooltip_modifier_satanic_core_unholy_Description"                         "Spell Lifesteal increased to %dMODIFIER_PROPERTY_TOOLTIP%%% against heroes and to %dMODIFIER_PROPERTY_TOOLTIP2%%% against creeps."

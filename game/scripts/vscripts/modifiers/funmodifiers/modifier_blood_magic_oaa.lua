@@ -32,8 +32,9 @@ function modifier_blood_magic_oaa:OnIntervalThink()
   local parent = self:GetParent()
   self.bonus_hp = math.max(self.bonus_hp + parent:GetMaxMana(), 0) - 75
   self.bonus_hp_regen = math.max(parent:GetManaRegen(), 0)
+  self:SetStackCount(0 - math.floor(self.bonus_hp_regen))
   self.bonus_mana = 0 - self.bonus_hp
-  if IsServer() and parent:IsHero() then
+  if parent:IsHero() then
     parent:CalculateStatBonus(true)
   end
 end
@@ -56,20 +57,20 @@ function modifier_blood_magic_oaa:DeclareFunctions()
   }
 end
 
-function modifier_blood_magic_oaa:GetModifierConstantHealthRegen()
-  if self.bonus_hp_regen then
-    return self.bonus_hp_regen
-  end
-
-  return 0
-end
-
 if IsServer() then
   function modifier_blood_magic_oaa:GetModifierHealthBonus()
     return self.bonus_hp
   end
   function modifier_blood_magic_oaa:GetModifierManaBonus()
     return self.bonus_mana
+  end
+end
+
+function modifier_blood_magic_oaa:GetModifierConstantHealthRegen()
+  if IsServer() then
+    return self.bonus_hp_regen
+  else
+    return math.abs(self:GetStackCount())
   end
 end
 

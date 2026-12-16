@@ -59,7 +59,7 @@
     //-------------------------------------------------------------------------------------------------------------
     "AbilityValues"
     {
-      "bonus_intellect"                                   "75" // like Spiked Mail
+      "bonus_intellect"                                   "55"
       "bonus_strength"                                    "75"
       "bonus_armor"                                       "13"
 
@@ -71,22 +71,22 @@
       }
       "martyr_heal_percent"                               "100"
 
-      "death_heal_base"                                   "100"
-      "death_heal_hp_percent"                             "50"
+      "death_heal_base"                                   "1025" // inspired by old Bloodstone
+      "death_heal_hp_percent"                             "10"
       "death_vision_radius"
       {
-        "value"                                           "800"
+        "value"                                           "800" // inspired by old Bloodstone
         "affected_by_aoe_increase"                        "1"
       }
-      "death_effect_duration"                             "30"
+      "death_effect_duration"                             "20"
       "death_effect_radius"
       {
-        "value"                                           "1800"
+        "value"                                           "1200" // old Bloodstone: 1675
         "affected_by_aoe_increase"                        "1"
       }
       "death_attack_damage"                               "150"
-      "death_attack_speed"                                "50"
-      "death_armor"                                       "15"
+      "death_attack_speed"                                "50" // inspired by Assault Cuirass
+      "death_armor"                                       "15" // inspired by Assault Cuirass
     }
 
     "precache"

@@ -79,9 +79,12 @@ end
 if IsServer() then
   function modifier_spider_boss_rage:GetModifierProcAttack_Feedback(event)
     local parent = self:GetParent()
+    local ability = self:GetAbility()
+
     local attacker = event.attacker
-    local target = event.target
     local damage = event.damage
+    local target = event.target
+
     local lifesteal_percent = self.lifesteal_pct
 
     -- Check if attacker exists
@@ -94,23 +97,38 @@ if IsServer() then
       return
     end
 
-    -- Check if attacked entity exists
+    -- Check if attacked entity exists (recently dead units could be marked as Null)
     if not target or target:IsNull() then
       return
     end
+
+    -- Ignore self damage - this is a part of UnitFilter used later
+    --if target == attacker then
+      --return
+    --end
 
     -- Check if attacked entity is an item, rune or something weird
     if target.GetUnitName == nil then
       return
     end
 
-    -- Check if damage and lifesteal are > 0
-    if damage <= 0 or lifesteal_percent <= 0 then
+    -- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+    --if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+      --return
+    --end
+
+    -- Lifesteal should not work against buildings, wards and invulnerable units - this is a part of UnitFilter used later
+    --if target:IsTower() or target:IsBarracks() or target:IsBuilding() or target:IsOther() or target:IsInvulnerable() then
+      --return
+    --end
+
+    -- Lifesteal should not work while dead
+    if not attacker:IsAlive() then
       return
     end
 
-    -- Spider Boss Rage lifesteal should work for all attacks
-    if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
+    -- Check if damage and lifesteal are > 0
+    if damage <= 0 or lifesteal_percent <= 0 then
       return
     end
 
@@ -122,24 +140,16 @@ if IsServer() then
       parent:GetTeamNumber()
     )
 
-    -- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
-    if target:IsIllusion() then
-      lifesteal_percent = lifesteal_percent / 2
-    end
-
-    -- Reduce lifesteal against creeps by 40%
-    if target:IsCreep() and not target:IsCreepHero() then
-      lifesteal_percent = lifesteal_percent * 0.6
-    end
-
-    if ufResult == UF_SUCCESS then
-      -- Calculate Lifesteal, max amount is target's current hp)
-      local health_restore = math.min(damage * lifesteal_percent * 0.01, target:GetHealth())
-      -- Apply Lifesteal
-      parent:HealWithParams(health_restore, self:GetAbility(), true, true, parent, false)
-      -- Lifesteal particle
-      local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, parent)
-      ParticleManager:ReleaseParticleIndex(particle)
+    if ufResult == UF_SUCCESS and event.damage_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+      -- hardcoded dmg type and dmg flags on purpose so it always works; we are not sure if GetModifierProcAttack_Feedback returns correct dmg type and dmg flags so this is safer
+      local lifesteal_event = {
+        attacker = attacker,
+        damage_type = DAMAGE_TYPE_PHYSICAL,
+        damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR,
+        unit = target,
+        damage = math.min(damage, target:GetHealth()),
+      }
+      NormalLifestealOAA(lifesteal_event, ability, lifesteal_percent, 40)
     end
   end
 end

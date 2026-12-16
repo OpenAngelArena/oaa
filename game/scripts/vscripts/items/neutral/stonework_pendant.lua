@@ -20,16 +20,24 @@ modifier_item_stonework_pendant_passive = class(ModifierBaseClass)
 function modifier_item_stonework_pendant_passive:IsHidden()
   return true
 end
+
 function modifier_item_stonework_pendant_passive:IsDebuff()
   return false
 end
+
 function modifier_item_stonework_pendant_passive:IsPurgable()
+  return false
+end
+
+function modifier_item_stonework_pendant_passive:RemoveOnDeath()
   return false
 end
 
 function modifier_item_stonework_pendant_passive:OnCreated()
   self:OnRefresh()
-  self:StartIntervalThink(0.5)
+  if IsServer() then
+    self:StartIntervalThink(0.5)
+  end
 end
 
 function modifier_item_stonework_pendant_passive:OnRefresh()
@@ -47,10 +55,20 @@ end
 
 function modifier_item_stonework_pendant_passive:OnIntervalThink()
   local parent = self:GetParent()
-  self.bonus_hp = self.bonus_hp + parent:GetMaxMana()
-  self.bonus_hp_regen = parent:GetManaRegen()
-  if IsServer() and parent:IsHero() then
+  self.bonus_hp = math.max(self.bonus_hp + parent:GetMaxMana(), 0)
+  self.bonus_hp_regen = math.max(parent:GetManaRegen(), 0)
+  self:SetStackCount(math.floor(self.bonus_hp_regen))
+  self.bonus_mana = 0 - self.bonus_hp
+  if parent:IsHero() then
     parent:CalculateStatBonus(true)
+  end
+end
+
+function modifier_item_stonework_pendant_passive:OnDestroy()
+  local parent = self:GetParent()
+  if IsServer() and parent and parent:IsHero() then
+    parent:CalculateStatBonus(true)
+    parent:GiveMana(self.bonus_hp)
   end
 end
 
@@ -64,28 +82,21 @@ function modifier_item_stonework_pendant_passive:DeclareFunctions()
   }
 end
 
-function modifier_item_stonework_pendant_passive:GetModifierHealthBonus()
-  if self.bonus_hp then
+if IsServer() then
+  function modifier_item_stonework_pendant_passive:GetModifierHealthBonus()
     return self.bonus_hp
   end
-
-  return 0
+  function modifier_item_stonework_pendant_passive:GetModifierManaBonus()
+    return self.bonus_mana
+  end
 end
 
 function modifier_item_stonework_pendant_passive:GetModifierConstantHealthRegen()
-  if self.bonus_hp_regen then
+  if IsServer() then
     return self.bonus_hp_regen
+  else
+    return self:GetStackCount()
   end
-
-  return 0
-end
-
-function modifier_item_stonework_pendant_passive:GetModifierManaBonus()
-  if self.bonus_hp then
-    return -self.bonus_hp
-  end
-
-  return 0
 end
 
 function modifier_item_stonework_pendant_passive:GetModifierSpellsRequireHP()

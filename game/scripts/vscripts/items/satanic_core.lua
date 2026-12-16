@@ -184,7 +184,6 @@ function modifier_satanic_core_unholy:OnCreated()
   local ability = self:GetAbility()
   if ability and not ability:IsNull() then
     self.hero_lifesteal_tooltip = ability:GetSpecialValueFor("unholy_hero_spell_lifesteal")
-    self.creep_lifesteal_tooltip = ability:GetSpecialValueFor("unholy_creep_spell_lifesteal")
     --self.dmg_to_mana = ability:GetSpecialValueFor("unholy_damage_dealt_to_mana")
   end
 end
@@ -204,7 +203,7 @@ function modifier_satanic_core_unholy:OnTooltip()
 end
 
 function modifier_satanic_core_unholy:OnTooltip2()
-  return self.creep_lifesteal_tooltip
+  return self.hero_lifesteal_tooltip / 5
 end
 
 --[[
