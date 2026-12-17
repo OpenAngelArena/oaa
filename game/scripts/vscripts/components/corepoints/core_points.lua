@@ -295,14 +295,14 @@ function CorePointsManager:FilterOrders(keys)
       end
     end
   elseif order == DOTA_UNIT_ORDER_SELL_ITEM then
-    if unit_with_order and ability then
-      --local purchaser = ability:GetPurchaser()
+    if ability then
+      --local purchaser = ability:GetPurchaser() -- use this if they break playerID too
       self:AddCorePoints(self:GetCorePointsSellValue(ability), unit_with_order, playerID)
     end
   elseif order == DOTA_UNIT_ORDER_GIVE_ITEM then
-    if unit_with_order and ability and target then
+    if ability and target then
       if string.find(target:GetName(), "shop") ~= nil then
-        --local purchaser = ability:GetPurchaser()
+        --local purchaser = ability:GetPurchaser() -- use this if they break playerID too
         self:AddCorePoints(self:GetCorePointsSellValue(ability), unit_with_order, playerID)
       end
     end
@@ -513,20 +513,30 @@ function CorePointsManager:GetCorePointsSellValue(item)
 end
 
 function CorePointsManager:GetCorePointsOnHero(unit, playerID)
-  if not unit or not playerID then
-    print("CorePointsManager: Couldnt do GetCorePointsOnHero for this unit and playerID")
+  if not playerID then
+    print("CorePointsManager: Couldnt do GetCorePointsOnHero for this playerID")
     return 0
   end
-
-  local hero = unit
-
-  if not unit:HasModifier("modifier_core_points_counter_oaa") then
+  local hero
+  if not unit then
+    print("CorePointsManager (GetCorePointsOnHero): Couldnt find the unit.")
     hero = PlayerResource:GetSelectedHeroEntity(playerID)
+  else
+    hero = unit
   end
 
   if not hero then
-    print("CorePointsManager (GetCorePointsOnHero): Couldnt find a hero.")
-    return self.playerID_table[UnitVarToPlayerID(unit)]
+    print("CorePointsManager (GetCorePointsOnHero): Couldnt find the hero.")
+    if unit and not unit:IsNull() then
+      return self.playerID_table[UnitVarToPlayerID(unit)]
+    else
+      print("CorePointsManager (GetCorePointsOnHero): Couldnt find the unit or the hero.")
+      return self.playerID_table[playerID]
+    end
+  end
+
+  if not hero:HasModifier("modifier_core_points_counter_oaa") then
+    hero = PlayerResource:GetSelectedHeroEntity(playerID)
   end
 
   local counter = hero:FindModifierByName("modifier_core_points_counter_oaa")
@@ -539,21 +549,31 @@ function CorePointsManager:GetCorePointsOnHero(unit, playerID)
 end
 
 function CorePointsManager:SetCorePointsOnHero(number, unit, playerID)
-  if not unit or not playerID then
-    print("CorePointsManager: Couldnt do SetCorePointsOnHero for this unit and playerID")
+  if not playerID then
+    print("CorePointsManager: Couldnt do SetCorePointsOnHero for this playerID")
     return
   end
-
-  local hero = unit
-
-  if not unit:HasModifier("modifier_core_points_counter_oaa") then
+  local hero
+  if not unit or unit:IsNull() then
+    print("CorePointsManager (SetCorePointsOnHero): Couldnt find the unit.")
     hero = PlayerResource:GetSelectedHeroEntity(playerID)
+  else
+    hero = unit
   end
 
   if not hero then
-    print("CorePointsManager (SetCorePointsOnHero): Couldnt find a hero.")
-    self.playerID_table[UnitVarToPlayerID(unit)] = number
+    print("CorePointsManager (SetCorePointsOnHero): Couldnt find the hero.")
+    if unit and not unit:IsNull() then
+      self.playerID_table[UnitVarToPlayerID(unit)] = number
+    else
+      print("CorePointsManager (SetCorePointsOnHero): Couldnt find the unit or the hero.")
+      self.playerID_table[playerID] = number
+    end
     return
+  end
+
+  if not hero:HasModifier("modifier_core_points_counter_oaa") then
+    hero = PlayerResource:GetSelectedHeroEntity(playerID)
   end
 
   self.playerID_table[UnitVarToPlayerID(hero)] = number
